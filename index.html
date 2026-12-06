@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>臺北市國中正式教師聯甄｜資訊科技 歷屆測驗詳解系統（114–115 學年度）</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1b2640;
+      --border: #263554;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.15);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --code-bg: #070b14;
+      --code-text: #e2e8f0;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-badge {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+    }
+    .brand-title { font-weight: 700; font-size: 16px; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .nav-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .badge-count {
+      background: var(--danger);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    main { max-width: 1200px; margin: 24px auto 60px; padding: 0 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { filter: brightness(0.95); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Hero & Year Selector */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #4f46e5 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 25px; line-height: 1.35; }
+    .hero p { margin: 0; opacity: 0.92; font-size: 15px; max-width: 820px; }
+    .hero-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .hero-pill {
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(6px);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .year-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .year-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .year-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .year-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .year-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .mode-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .mode-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .mode-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      width: fit-content;
+    }
+    .mode-tag.danger { background: var(--danger-soft); color: var(--danger); }
+    .mode-card h3 { margin: 0 0 8px; font-size: 18px; }
+    .mode-card p { margin: 0 0 18px; color: var(--text-muted); font-size: 14px; }
+
+    .options-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      padding: 14px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+    .toggle-label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+    /* Quiz Layout */
+    .quiz-layout { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+    @media (max-width: 920px) { .quiz-layout { grid-template-columns: 1fr; } }
+
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .timer-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+    .timer-box.low { color: var(--danger); background: var(--danger-soft); }
+
+    .q-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .q-pills { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .pill.year { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .pill.edu { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; }
+    .pill.cs { background: #ecfeff; color: #0e7490; border-color: #a5f3fc; }
+    body.dark .pill.year { background: rgba(245,158,11,0.2); color: #fcd34d; border-color: rgba(245,158,11,0.35); }
+    body.dark .pill.edu { background: rgba(99,102,241,0.2); color: #a5b4fc; border-color: rgba(99,102,241,0.35); }
+    body.dark .pill.cs { background: rgba(6,182,212,0.2); color: #67e8f9; border-color: rgba(6,182,212,0.35); }
+
+    .q-title { font-size: 17.5px; font-weight: 700; margin: 0 0 16px; line-height: 1.65; white-space: pre-line; }
+
+    pre.code-block {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: Consolas, "Fira Code", ui-monospace, monospace;
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 0 0 18px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    /* Tables & Visual Graphics inside questions */
+    .q-visual-box {
+      margin: 0 0 18px;
+      padding: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    table.q-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: var(--surface);
+      margin-bottom: 10px;
+    }
+    table.q-table:last-child { margin-bottom: 0; }
+    table.q-table th, table.q-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.q-table th { background: var(--surface-2); font-weight: 700; }
+    table.q-table.center th, table.q-table.center td { text-align: center; }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.14s;
+    }
+    .option-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .option-btn.selected { border-color: var(--primary); background: var(--primary-soft); font-weight: 600; }
+    .option-btn.correct { border-color: var(--success); background: var(--success-soft); }
+    .option-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .option-btn.selected .opt-letter { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .option-btn.correct .opt-letter { background: var(--success); color: #fff; border-color: var(--success); }
+    .option-btn.wrong .opt-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    .explain-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border-left: 4px solid var(--primary);
+      white-space: pre-line;
+    }
+    .explain-box.is-correct { border-left-color: var(--success); background: var(--success-soft); }
+    .explain-box.is-wrong { border-left-color: var(--danger); background: var(--danger-soft); }
+    .explain-head { font-weight: 800; font-size: 15px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .keypoint-bar {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px dashed var(--primary);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-panel { position: sticky; top: 76px; }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .nav-cell {
+      position: relative;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-cell:hover { border-color: var(--primary); }
+    .nav-cell.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+    .nav-cell.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .nav-cell.correct { background: var(--success); color: #fff; border-color: var(--success); }
+    .nav-cell.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .nav-cell.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    .q69-visual { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .scratch-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; width: 100%; }
+    .scratch-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 12px; }
+    .scratch-card-title { font-weight: 800; margin-bottom: 6px; color: var(--primary); }
+    .sb-block { padding: 4px 8px; border-radius: 5px; color: #fff; font-weight: 700; margin-bottom: 3px; font-size: 11.5px; }
+    .sb-event { background: #d97706; }
+    .sb-pen { background: #0f766e; }
+    .sb-ctrl { background: #ea580c; }
+    .sb-motion { background: #2563eb; margin-left: 14px; }
+    .sb-indent { margin-left: 10px; }
+
+    .score-banner { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+    .stat-val { font-size: 27px; font-weight: 800; margin-top: 4px; }
+    .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .search-input {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      min-width: 220px;
+    }
+
+    .review-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .review-item.border-correct { border-left: 5px solid var(--success); }
+    .review-item.border-wrong { border-left: 5px solid var(--danger); }
+    .review-item.border-unanswered { border-left: 5px solid var(--warning); }
+
+    .ans-compare { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; font-size: 14px; font-weight: 700; }
+    .ans-chip { padding: 4px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); }
+    .ans-chip.ok { background: var(--success-soft); color: var(--success); border-color: var(--success); }
+    .ans-chip.bad { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+
+    .empty-state { text-align: center; padding: 48px 20px; color: var(--text-muted); }
+    .hidden { display: none !important; }
+
+    @media print {
+      header, .filter-bar, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .review-item { box-shadow: none; break-inside: avoid; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="switchView('home')">
+        <span class="brand-badge">北市國中教甄</span>
+        <span class="brand-title">資訊科技 歷屆測驗詳解系統</span>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-btn active" id="nav-home" onclick="switchView('home')">🏠 測驗中心</button>
+        <button class="nav-btn hidden" id="nav-quiz" onclick="switchView('quiz')">✍️ 作答中</button>
+        <button class="nav-btn hidden" id="nav-report" onclick="switchView('report')">📊 成績與詳解</button>
+        <button class="nav-btn" id="nav-wrong" onclick="switchView('wrong')">
+          📕 跨年度錯題本 <span class="badge-count" id="wrong-badge">0</span>
+        </button>
+        <button class="nav-btn" id="theme-btn" onclick="toggleTheme()" title="切換深淺色">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME VIEW -->
+    <section id="view-home">
+      <div class="hero">
+        <h1>臺北市市立國民中學正式教師聯合甄選｜資訊科技科（114–115 學年度）</h1>
+        <p>完整收錄 114、115 學年度共 160 題官方試題與釋疑修訂後標準答案，支援依年度模擬考、分科練習、即時詳解、逐題考點速記與跨年度永久錯題本。</p>
+        <div class="hero-stats">
+          <div class="hero-pill">📚 題庫總量：160 題（115 年 80 題 ＋ 114 年 80 題）</div>
+          <div class="hero-pill">📘 教育專業：0.75 分/題（每卷 30 分）</div>
+          <div class="hero-pill">💻 資訊科技：1.75 分/題（每卷 70 分）</div>
+          <div class="hero-pill">✅ 已同步 114 年官方釋疑（第 65 題答案更正為 C）</div>
+        </div>
+      </div>
+
+      <!-- Year Selector -->
+      <div class="year-bar">
+        <div>
+          <strong style="font-size:15px;">📅 選擇作答年度：</strong>
+          <span style="font-size:13.5px; color:var(--text-muted);" id="selected-year-hint">目前選擇：115 學年度（80 題）</span>
+        </div>
+        <div class="year-tabs" id="year-tabs">
+          <button class="year-tab active" data-year="115" onclick="selectYear('115')">115 學年度（80 題）</button>
+          <button class="year-tab" data-year="114" onclick="selectYear('114')">114 學年度（80 題）</button>
+          <button class="year-tab" data-year="all" onclick="selectYear('all')">114＋115 歷屆合集（160 題）</button>
+        </div>
+      </div>
+
+      <div class="options-bar">
+        <label class="toggle-label">
+          <input type="checkbox" id="opt-instant" />
+          即時詳解模式（選完選項立即對答案並顯示重點解析）
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" id="opt-shuffle" />
+          隨機打散題目順序
+        </label>
+      </div>
+
+      <div class="mode-grid">
+        <div class="mode-card">
+          <div>
+            <span class="mode-tag">完整模擬</span>
+            <h3 id="card-all-title">115 學年度全卷模擬（80 題）</h3>
+            <p id="card-all-desc">比照正式考試配分（滿分 100 分）與 100 分鐘倒數計時，交卷後產出完整成績單、逐題詳解並自動收錄錯題。</p>
+          </div>
+          <button class="btn btn-primary" id="btn-mode-all" onclick="startQuiz('all')">開始全卷模擬考</button>
+        </div>
+
+        <div class="mode-card">
+          <div>
+            <span class="mode-tag">分科練習</span>
+            <h3 id="card-edu-title">教育專業科目（40 題）</h3>
+            <p>涵蓋教育法規、教育行政、教育心理、測驗評量、課程發展與十二年國教（每題 0.75 分）。</p>
+          </div>
+          <button class="btn btn-primary" onclick="startQuiz('edu')">練習教育專業科目</button>
+        </div>
+
+        <div class="mode-card">
+          <div>
+            <span class="mode-tag">分科練習</span>
+            <h3 id="card-cs-title">資訊科技專業（40 題）</h3>
+            <p>涵蓋 C/C++/C#/Java/Python/Scratch、資料結構、演算法、作業系統、網路子網路與 AI（每題 1.75 分）。</p>
+          </div>
+          <button class="btn btn-primary" onclick="startQuiz('cs')">練習資訊科技專業</button>
+        </div>
+
+        <div class="mode-card">
+          <div>
+            <span class="mode-tag danger">跨年度弱點強化</span>
+            <h3>錯題本專屬重練</h3>
+            <p id="home-wrong-desc">目前跨年度錯題本共有 0 題。每次作答錯誤皆會自動收錄，方便針對不熟考點反覆精熟。</p>
+          </div>
+          <button class="btn btn-danger" id="btn-start-wrong" onclick="startQuiz('wrong')" disabled>重練錯題（0 題）</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h3 style="margin:0 0 4px;" id="study-all-title">📖 直接瀏覽 115 學年度完整詳解講義</h3>
+            <p style="margin:0; color:var(--text-muted); font-size:14px;">不想作答也想直接複習標準答案、考點解析與速記重點？點擊右側立即開啟講義模式。</p>
+          </div>
+          <button class="btn btn-outline" onclick="openStudyAll()">開啟完整詳解講義</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;" id="history-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin:0;">🕘 最近測驗紀錄</h3>
+          <button class="btn btn-outline btn-sm" onclick="clearHistory()">清除紀錄</button>
+        </div>
+        <div id="history-list" style="font-size:14px; color:var(--text-muted);">尚無測驗紀錄。</div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="hidden">
+      <div class="quiz-topbar">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <strong id="quiz-mode-label">全卷模擬測驗</strong>
+          <span class="pill" id="quiz-progress-text">已作答 0 / 80</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div class="timer-box" id="quiz-timer">100:00</div>
+          <button class="btn btn-success" onclick="submitQuiz()">交卷批改</button>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="card" id="question-card">
+          <div class="q-meta">
+            <div class="q-pills">
+              <span class="pill year" id="q-year-pill">115 學年度</span>
+              <span class="pill" id="q-index-pill">第 1 題</span>
+              <span class="pill" id="q-section-pill">教育專業科目</span>
+              <span class="pill" id="q-topic-pill">考點</span>
+              <span class="pill" id="q-points-pill">0.75 分</span>
+            </div>
+            <button class="btn btn-outline btn-sm" id="btn-flag" onclick="toggleFlag()">🚩 標記待確認</button>
+          </div>
+
+          <h2 class="q-title" id="q-text"></h2>
+          <div id="q-extra"></div>
+          <div class="options-list" id="q-options"></div>
+          <div id="q-instant-explain" class="hidden"></div>
+
+          <div class="quiz-footer">
+            <button class="btn btn-outline" id="btn-prev" onclick="moveQuestion(-1)">← 上一題</button>
+            <span style="font-size:12.5px; color:var(--text-muted);">快捷鍵：A–D 選答，← / → 切換題目</span>
+            <button class="btn btn-primary" id="btn-next" onclick="moveQuestion(1)">下一題 →</button>
+          </div>
+        </div>
+
+        <aside class="card nav-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>題號導覽卡</strong>
+            <span style="font-size:12px; color:var(--text-muted);">點擊跳題</span>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:12px; margin-top:8px; color:var(--text-muted);">
+            <span>🟦 已答</span>
+            <span>⬜ 未答</span>
+            <span>🟠 標記</span>
+          </div>
+          <div class="nav-grid" id="quiz-nav-grid"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- REPORT / EXPLANATION VIEW -->
+    <section id="view-report" class="hidden">
+      <div class="score-banner" id="report-summary"></div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="filter-bar" style="margin-bottom:0;">
+          <div class="filter-group" id="report-filters">
+            <button class="btn btn-primary btn-sm" data-filter="all" onclick="setReportFilter('all')">全部題目</button>
+            <button class="btn btn-outline btn-sm" data-filter="wrong" onclick="setReportFilter('wrong')">❌ 僅看錯題</button>
+            <button class="btn btn-outline btn-sm" data-filter="unanswered" onclick="setReportFilter('unanswered')">⚠️ 未作答</button>
+            <button class="btn btn-outline btn-sm" data-filter="correct" onclick="setReportFilter('correct')">✅ 答對題目</button>
+            <button class="btn btn-outline btn-sm" data-filter="edu" onclick="setReportFilter('edu')">教育專業</button>
+            <button class="btn btn-outline btn-sm" data-filter="cs" onclick="setReportFilter('cs')">資訊科技</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" class="search-input" id="report-search" placeholder="搜尋題目、考點或解析關鍵字..." oninput="renderReportList()" />
+            <button class="btn btn-outline btn-sm no-print" onclick="window.print()">🖨️ 列印詳解</button>
+            <button class="btn btn-danger btn-sm no-print" onclick="startQuiz('wrong')">🔁 重練錯題本</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="report-list"></div>
+    </section>
+
+    <!-- WRONG BOOK VIEW -->
+    <section id="view-wrong" class="hidden">
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 style="margin:0 0 4px;">📕 跨年度個人錯題本</h2>
+            <p style="margin:0; font-size:14px; color:var(--text-muted);" id="wrong-book-subtitle">自動記錄 114、115 學年度所有答錯題目與錯誤次數，永久儲存在本機瀏覽器中。</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-danger btn-sm" id="wb-retry-btn" onclick="startQuiz('wrong')">✍️ 重練全部錯題</button>
+            <button class="btn btn-outline btn-sm" onclick="exportWrongBook()">⬇️ 匯出錯題 JSON</button>
+            <button class="btn btn-outline btn-sm" onclick="document.getElementById('import-file').click()">⬆️ 匯入錯題</button>
+            <input type="file" id="import-file" accept=".json" class="hidden" onchange="importWrongBook(event)" />
+            <button class="btn btn-outline btn-sm no-print" onclick="window.print()">🖨️ 列印錯題講義</button>
+            <button class="btn btn-outline btn-sm" onclick="clearWrongBook()">🗑️ 清空錯題本</button>
+          </div>
+        </div>
+        <div class="filter-bar" style="margin-top:14px; margin-bottom:0;">
+          <div class="filter-group" id="wb-filters">
+            <button class="btn btn-primary btn-sm" data-wb="all" onclick="setWbFilter('all')">全部錯題</button>
+            <button class="btn btn-outline btn-sm" data-wb="y115" onclick="setWbFilter('y115')">115 學年度</button>
+            <button class="btn btn-outline btn-sm" data-wb="y114" onclick="setWbFilter('y114')">114 學年度</button>
+            <button class="btn btn-outline btn-sm" data-wb="edu" onclick="setWbFilter('edu')">教育專業</button>
+            <button class="btn btn-outline btn-sm" data-wb="cs" onclick="setWbFilter('cs')">資訊科技</button>
+          </div>
+          <input type="text" class="search-input" id="wb-search" placeholder="搜尋錯題關鍵字..." oninput="renderWrongBook()" />
+        </div>
+      </div>
+
+      <div id="wrong-book-list"></div>
+    </section>
+  </main>
+
+  <script src="questions_edu.js"></script>
+  <script src="questions_cs.js"></script>
+  <script src="questions_114_edu.js"></script>
+  <script src="questions_114_cs.js"></script>
+  <script>
+    function attachYear(arr, year) {
+      return (arr || []).map(q => ({ ...q, year, uid: `${year}-${q.id}` }));
+    }
+
+    const ALL_QUESTIONS = [
+      ...attachYear(window.EDU_QUESTIONS, 115),
+      ...attachYear(window.CS_QUESTIONS, 115),
+      ...attachYear(window.EDU_114_QUESTIONS, 114),
+      ...attachYear(window.CS_114_QUESTIONS, 114)
+    ];
+
+    const STORAGE_WRONG = "tp_it_wrong_book_v2";
+    const LEGACY_STORAGE_WRONG = "tp115_it_wrong_book_v1";
+    const STORAGE_HISTORY = "tp_it_history_v2";
+    const STORAGE_THEME = "tp115_it_theme_v1";
+
+    // Migrate v1 wrong book (115 only) seamlessly
+    (function migrateLegacyWrongBook() {
+      const v1 = localStorage.getItem(LEGACY_STORAGE_WRONG);
+      if (v1 && !localStorage.getItem(STORAGE_WRONG)) {
+        try {
+          const oldObj = JSON.parse(v1);
+          const migrated = {};
+          Object.keys(oldObj).forEach(k => { migrated[`115-${k}`] = oldObj[k]; });
+          localStorage.setItem(STORAGE_WRONG, JSON.stringify(migrated));
+        } catch {}
+      }
+    })();
+
+    let state = {
+      view: "home",
+      selectedYear: "115", // "115" | "114" | "all"
+      mode: "all",
+      instantMode: false,
+      questions: [],
+      currentIndex: 0,
+      answers: {},       // { [uid]: "A"|"B"|"C"|"D" }
+      flags: {},         // { [uid]: true }
+      submitted: false,
+      studyOnly: false,
+      startTime: null,
+      elapsedSeconds: 0,
+      remainingSeconds: 6000,
+      timerId: null,
+      reportFilter: "all",
+      wbFilter: "all"
+    };
+
+    function getYearPool(yearKey = state.selectedYear) {
+      if (yearKey === "115") return ALL_QUESTIONS.filter(q => q.year === 115);
+      if (yearKey === "114") return ALL_QUESTIONS.filter(q => q.year === 114);
+      return [...ALL_QUESTIONS];
+    }
+
+    function selectYear(yearKey) {
+      state.selectedYear = yearKey;
+      document.querySelectorAll("#year-tabs .year-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.year === yearKey);
+      });
+      const label = yearKey === "all" ? "114＋115 歷屆合集" : `${yearKey} 學年度`;
+      const total = getYearPool(yearKey).length;
+      const half = total / 2;
+      document.getElementById("selected-year-hint").textContent = `目前選擇：${label}（共 ${total} 題）`;
+      document.getElementById("card-all-title").textContent = `${label}全卷模擬（${total} 題）`;
+      document.getElementById("card-all-desc").textContent = yearKey === "all"
+        ? "一次挑戰 114 與 115 兩年共 160 題歷屆試題（200 分鐘），交卷後產出分科成績與詳解。"
+        : "比照正式考試配分（滿分 100 分）與 100 分鐘倒數計時，交卷後產出完整成績單、逐題詳解並自動收錄錯題。";
+      document.getElementById("card-edu-title").textContent = `教育專業科目（${half} 題）`;
+      document.getElementById("card-cs-title").textContent = `資訊科技專業（${half} 題）`;
+      document.getElementById("study-all-title").textContent = `📖 直接瀏覽 ${label}完整詳解講義（${total} 題）`;
+    }
+
+    /* Storage Helpers */
+    function getWrongBook() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_WRONG) || "{}"); }
+      catch { return {}; }
+    }
+    function saveWrongBook(book) {
+      localStorage.setItem(STORAGE_WRONG, JSON.stringify(book));
+      updateWrongBadges();
+    }
+    function recordWrong(uid, userAns) {
+      const book = getWrongBook();
+      if (!book[uid]) {
+        book[uid] = { count: 0, lastWrongAns: userAns || "未答", updatedAt: new Date().toLocaleString("zh-TW") };
+      }
+      book[uid].count += 1;
+      book[uid].lastWrongAns = userAns || "未答";
+      book[uid].updatedAt = new Date().toLocaleString("zh-TW");
+      saveWrongBook(book);
+    }
+    function removeWrong(uid) {
+      const book = getWrongBook();
+      delete book[uid];
+      saveWrongBook(book);
+      if (state.view === "wrong") renderWrongBook();
+      if (state.view === "report") renderReportList();
+    }
+    function toggleWrongManual(uid) {
+      const book = getWrongBook();
+      if (book[uid]) delete book[uid];
+      else book[uid] = { count: 1, lastWrongAns: state.answers[uid] || "手動收藏", updatedAt: new Date().toLocaleString("zh-TW") };
+      saveWrongBook(book);
+      if (state.view === "report") renderReportList();
+      if (state.view === "wrong") renderWrongBook();
+    }
+
+    function getHistory() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_HISTORY) || "[]"); }
+      catch { return []; }
+    }
+    function addHistory(entry) {
+      const list = getHistory();
+      list.unshift(entry);
+      localStorage.setItem(STORAGE_HISTORY, JSON.stringify(list.slice(0, 20)));
+      renderHistory();
+    }
+    function clearHistory() {
+      if (!confirm("確定要清除所有測驗歷史紀錄嗎？")) return;
+      localStorage.removeItem(STORAGE_HISTORY);
+      renderHistory();
+    }
+
+    function updateWrongBadges() {
+      const count = Object.keys(getWrongBook()).length;
+      document.getElementById("wrong-badge").textContent = count;
+      const btn = document.getElementById("btn-start-wrong");
+      const desc = document.getElementById("home-wrong-desc");
+      btn.textContent = `重練錯題（${count} 題）`;
+      btn.disabled = count === 0;
+      desc.textContent = count > 0
+        ? `目前跨年度錯題本共有 ${count} 題。建議針對錯題反覆練習，答對後可一鍵移出錯題本。`
+        : "目前跨年度錯題本共有 0 題。每次作答錯誤皆會自動收錄，方便針對不熟考點反覆精熟。";
+    }
+
+    /* Theme */
+    function initTheme() {
+      if (localStorage.getItem(STORAGE_THEME) === "dark") {
+        document.body.classList.add("dark");
+        document.getElementById("theme-btn").textContent = "☀️";
+      }
+    }
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle("dark");
+      localStorage.setItem(STORAGE_THEME, isDark ? "dark" : "light");
+      document.getElementById("theme-btn").textContent = isDark ? "☀️" : "🌙";
+    }
+
+    function switchView(view) {
+      state.view = view;
+      ["home", "quiz", "report", "wrong"].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== view);
+        const navBtn = document.getElementById(`nav-${v}`);
+        if (navBtn) navBtn.classList.toggle("active", v === view);
+      });
+      if (view === "wrong") renderWrongBook();
+      if (view === "home") { updateWrongBadges(); renderHistory(); }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function esc(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    /* Custom Visual Graphics / Tables for Special Questions */
+    function renderCustomExtra(q) {
+      if (q.code) {
+        return `<pre class="code-block"><code>${esc(q.code)}</code></pre>`;
+      }
+      if (q.customGraphic === "q69_circles") {
+        const cx0 = 110, cy0 = 100, dist = 28, r = 38;
+        let circles = "";
+        for (let i = 0; i < 5; i++) {
+          const angle = (i * 72 - 90) * Math.PI / 180;
+          const cx = (cx0 + dist * Math.cos(angle)).toFixed(1);
+          const cy = (cy0 + dist * Math.sin(angle)).toFixed(1);
+          circles += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#2563eb" stroke-width="2.2" />`;
+        }
+        let cards = "";
+        ["A", "B", "C", "D"].forEach(k => {
+          const s = q.scratchOptions[k];
+          cards += `
+            <div class="scratch-card">
+              <div class="scratch-card-title">選項 (${k})</div>
+              <div class="sb-block sb-event">當 ⚑ 被點擊</div>
+              <div class="sb-block sb-pen">筆跡全部清除 ／ 下筆</div>
+              <div class="sb-block sb-ctrl">重複 ${s.outer} 次</div>
+              <div class="sb-block sb-ctrl sb-indent">重複 ${s.inner} 次</div>
+              <div class="sb-block sb-motion">移動 ${s.move} 點</div>
+              <div class="sb-block sb-motion">右轉 ${s.innerTurn} 度</div>
+              <div class="sb-block sb-motion" style="margin-left:10px;">右轉 ${s.outerTurn} 度</div>
+              <div class="sb-block sb-pen">停筆</div>
+            </div>`;
+        });
+        return `<div class="q-visual-box q69-visual"><svg width="220" height="200" viewBox="0 0 220 200">${circles}</svg><div class="scratch-cards">${cards}</div></div>`;
+      }
+      if (q.customGraphic === "q114_11_hamdan") {
+        return `
+          <div class="q-visual-box" style="text-align:center;">
+            <svg viewBox="0 0 640 165" style="max-width:620px; width:100%; height:auto;">
+              <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker></defs>
+              <g font-family="Noto Sans TC, sans-serif" font-size="14" font-weight="700" fill="currentColor" stroke="currentColor">
+                <rect x="10" y="15" width="110" height="38" rx="6" fill="none" stroke-width="1.8"/><text x="65" y="39" text-anchor="middle" stroke="none">課程規劃</text>
+                <rect x="180" y="15" width="110" height="38" rx="6" fill="none" stroke-width="1.8"/><text x="235" y="39" text-anchor="middle" stroke="none">課程設計</text>
+                <rect x="350" y="15" width="110" height="38" rx="6" fill="none" stroke-width="1.8"/><text x="405" y="39" text-anchor="middle" stroke="none">課程實施</text>
+                <rect x="520" y="15" width="110" height="38" rx="6" fill="none" stroke-width="1.8"/><text x="575" y="39" text-anchor="middle" stroke="none">課程效果</text>
+                <line x1="125" y1="34" x2="175" y2="34" stroke-width="1.6" marker-start="url(#arr)" marker-end="url(#arr)"/>
+                <line x1="295" y1="34" x2="345" y2="34" stroke-width="1.6" marker-start="url(#arr)" marker-end="url(#arr)"/>
+                <line x1="465" y1="34" x2="515" y2="34" stroke-width="1.6" marker-start="url(#arr)" marker-end="url(#arr)"/>
+                <line x1="65" y1="90" x2="575" y2="90" stroke-width="1.6"/>
+                <line x1="65" y1="90" x2="65" y2="57" stroke-width="1.6" marker-end="url(#arr)"/>
+                <line x1="235" y1="90" x2="235" y2="57" stroke-width="1.6" marker-end="url(#arr)"/>
+                <line x1="405" y1="90" x2="405" y2="57" stroke-width="1.6" marker-end="url(#arr)"/>
+                <line x1="575" y1="90" x2="575" y2="57" stroke-width="1.6" marker-end="url(#arr)"/>
+                <line x1="320" y1="115" x2="320" y2="92" stroke-width="1.6" marker-end="url(#arr)"/>
+                <text x="320" y="135" text-anchor="middle" stroke="none" font-size="14">課程評鑑</text>
+                <text x="320" y="155" text-anchor="middle" stroke="none" font-size="12.5" font-weight="500">進行檢驗與提出修正且回饋給課程發展</text>
+              </g>
+            </svg>
+          </div>`;
+      }
+      if (q.customGraphic === "q114_27_item_analysis") {
+        return `
+          <div class="q-visual-box">
+            <div style="font-weight:700; margin-bottom:6px;">甲題：（* 表示為正確選項）</div>
+            <table class="q-table center">
+              <tr><th>選項</th><th>1*</th><th>2</th><th>3</th><th>4</th><th>統計指標</th></tr>
+              <tr><td>選項率</td><td>.43</td><td>.03</td><td>.20</td><td>.34</td><td>通過率：42.857%</td></tr>
+              <tr><td>高分組</td><td>.73</td><td>.00</td><td>.09</td><td>.18</td><td>難度：0.5000</td></tr>
+              <tr><td>低分組</td><td>.27</td><td>.00</td><td>.27</td><td>.45</td><td>鑑別度：0.4545</td></tr>
+            </table>
+            <div style="font-weight:700; margin:12px 0 6px;">乙題：（* 表示為正確選項）</div>
+            <table class="q-table center">
+              <tr><th>選項</th><th>1</th><th>2*</th><th>3</th><th>4</th><th>統計指標</th></tr>
+              <tr><td>選項率</td><td>.06</td><td>.80</td><td>.03</td><td>.11</td><td>通過率：80.000%</td></tr>
+              <tr><td>高分組</td><td>.18</td><td>.82</td><td>.00</td><td>.00</td><td>難度：0.7273</td></tr>
+              <tr><td>低分組</td><td>.00</td><td>.64</td><td>.09</td><td>.27</td><td>鑑別度：0.1818</td></tr>
+            </table>
+          </div>`;
+      }
+      if (q.customGraphic === "q114_31_rubric") {
+        return `
+          <div class="q-visual-box">
+            <table class="q-table">
+              <tr><th>評量面向</th><th>優良</th><th>佳</th><th>可</th><th>待加強</th></tr>
+              <tr><td><strong>內容</strong></td><td>資料豐富、正確、條理分明，深入呈現地方特色</td><td>資料正確、具基本組織、呈現地方特色</td><td>資料部分正確，內容略顯片段或重複，對地方特色理解較薄弱</td><td>資料不足，內容組織較零散，未能呈現地方特色</td></tr>
+              <tr><td><strong>簡報</strong></td><td>簡報組織良好，重點清楚，圖文搭配適切</td><td>簡報有條理，圖文清晰，能輔助說明內容</td><td><em>（空白）</em></td><td>簡報內容混亂，閱讀困難，無法輔助理解報告</td></tr>
+              <tr><td><strong>口語表達</strong></td><td>表達自然流暢，有自信，聲音清楚、語調生動，能吸引注意</td><td><em>（空白）</em></td><td>表達略顯緊張，語速過快或過慢</td><td>表達不清楚，聲音過小或含糊，缺乏自信</td></tr>
+            </table>
+          </div>`;
+      }
+      if (q.customGraphic === "q114_32_sel") {
+        return `
+          <div class="q-visual-box" style="text-align:center;">
+            <svg viewBox="0 0 420 220" style="max-width:400px; width:100%; height:auto;">
+              <circle cx="210" cy="115" r="78" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <g font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="700" fill="currentColor">
+                <rect x="155" y="14" width="110" height="32" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.6"/><text x="210" y="35" text-anchor="middle">自我覺察</text>
+                <rect x="285" y="78" width="110" height="32" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.6"/><text x="340" y="99" text-anchor="middle">自我管理</text>
+                <rect x="235" y="168" width="110" height="32" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.6"/><text x="290" y="189" text-anchor="middle">社會覺知</text>
+                <rect x="75" y="168" width="110" height="32" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.6"/><text x="130" y="189" text-anchor="middle">人際關係</text>
+                <rect x="25" y="78" width="110" height="32" rx="6" fill="var(--warning-soft)" stroke="#d97706" stroke-width="2"/><text x="80" y="99" text-anchor="middle" fill="#d97706">？</text>
+              </g>
+            </svg>
+          </div>`;
+      }
+      if (q.customGraphic === "q114_35_exit_ticket") {
+        return `
+          <div class="q-visual-box" style="max-width:420px;">
+            <div style="font-size:13.5px; margin-bottom:8px;">對於今天的課程，請簡短寫下你的看法～　姓名：________</div>
+            <table class="q-table center">
+              <tr><th style="width:50%;">1 個學到</th><th style="width:50%;">1 個疑惑</th></tr>
+              <tr><td style="height:48px;"></td><td></td></tr>
+            </table>
+          </div>`;
+      }
+      if (q.customGraphic === "q114_36_checklist") {
+        return `
+          <div class="q-visual-box">
+            <table class="q-table">
+              <tr><th>項目</th><th style="width:90px; text-align:center;">做到打 V</th></tr>
+              <tr><td>1. 各跨領域課程都有素養導向教學的成分。</td><td></td></tr>
+              <tr><td>2. 各課程的目標都能對上學校的願景與學生圖像。</td><td></td></tr>
+              <tr><td>3. 特色課程能適切融入校訂課程或部定課程之中。</td><td></td></tr>
+              <tr><td>4. 同一課程主軸的各年級之間的課程必須縱向統整。</td><td></td></tr>
+            </table>
+          </div>`;
+      }
+      return "";
+    }
+
+    /* Start Quiz */
+    function startQuiz(mode) {
+      stopTimer();
+      let pool = [];
+      let label = "";
+      let durationSec = 6000;
+      const yearLabel = state.selectedYear === "all" ? "114＋115 歷屆" : `${state.selectedYear} 學年度`;
+
+      if (mode === "wrong") {
+        const book = getWrongBook();
+        pool = ALL_QUESTIONS.filter(q => !!book[q.uid]);
+        if (pool.length === 0) {
+          alert("目前錯題本是空的，太棒了！");
+          return;
+        }
+        label = `跨年度錯題本重練（${pool.length} 題）`;
+        durationSec = Math.max(pool.length * 90, 300);
+      } else {
+        const base = getYearPool();
+        if (mode === "all") {
+          pool = [...base];
+          label = `${yearLabel}全卷模擬（${pool.length} 題）`;
+          durationSec = pool.length === 160 ? 200 * 60 : 100 * 60;
+        } else if (mode === "edu") {
+          pool = base.filter(q => q.section === "edu");
+          label = `${yearLabel}教育專業（${pool.length} 題）`;
+          durationSec = pool.length * 75;
+        } else if (mode === "cs") {
+          pool = base.filter(q => q.section === "cs");
+          label = `${yearLabel}資訊科技專業（${pool.length} 題）`;
+          durationSec = pool.length * 90;
+        }
+      }
+
+      if (document.getElementById("opt-shuffle").checked) {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+      }
+
+      state.mode = mode;
+      state.instantMode = document.getElementById("opt-instant").checked;
+      state.questions = pool;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flags = {};
+      state.submitted = false;
+      state.studyOnly = false;
+      state.startTime = Date.now();
+      state.elapsedSeconds = 0;
+      state.remainingSeconds = durationSec;
+
+      document.getElementById("quiz-mode-label").textContent = label + (state.instantMode ? "｜即時詳解" : "");
+      document.getElementById("nav-quiz").classList.remove("hidden");
+      document.getElementById("nav-report").classList.add("hidden");
+
+      startTimer();
+      renderQuestion();
+      renderNavGrid();
+      switchView("quiz");
+    }
+
+    function openStudyAll() {
+      stopTimer();
+      state.mode = "all";
+      state.questions = getYearPool();
+      state.answers = {};
+      state.submitted = true;
+      state.studyOnly = true;
+      state.elapsedSeconds = 0;
+      state.reportFilter = "all";
+      document.getElementById("nav-quiz").classList.add("hidden");
+      document.getElementById("nav-report").classList.remove("hidden");
+      renderReport();
+      switchView("report");
+    }
+
+    /* Timer */
+    function startTimer() {
+      updateTimerDisplay();
+      state.timerId = setInterval(() => {
+        state.elapsedSeconds++;
+        state.remainingSeconds--;
+        updateTimerDisplay();
+        if (state.remainingSeconds <= 0) {
+          stopTimer();
+          alert("測驗時間到！系統將自動為您交卷批改。");
+          submitQuiz(true);
+        }
+      }, 1000);
+    }
+    function stopTimer() { if (state.timerId) { clearInterval(state.timerId); state.timerId = null; } }
+    function formatTime(sec) {
+      const s = Math.max(0, sec);
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+    function updateTimerDisplay() {
+      const el = document.getElementById("quiz-timer");
+      el.textContent = formatTime(state.remainingSeconds);
+      el.classList.toggle("low", state.remainingSeconds <= 300);
+    }
+
+    /* Render Question */
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+
+      const answeredCount = Object.keys(state.answers).length;
+      document.getElementById("quiz-progress-text").textContent = `已作答 ${answeredCount} / ${state.questions.length}`;
+      document.getElementById("q-year-pill").textContent = `${q.year} 學年度`;
+      document.getElementById("q-index-pill").textContent = `第 ${state.currentIndex + 1} / ${state.questions.length} 題（原卷第 ${q.id} 題）`;
+
+      const secPill = document.getElementById("q-section-pill");
+      secPill.textContent = q.sectionName;
+      secPill.className = `pill ${q.section}`;
+
+      document.getElementById("q-topic-pill").textContent = q.topic;
+      document.getElementById("q-points-pill").textContent = `${q.points} 分`;
+      document.getElementById("q-text").textContent = `[${q.year} 年第 ${q.id} 題] ${q.question}`;
+
+      document.getElementById("btn-flag").textContent = state.flags[q.uid] ? "🟠 已標記待確認" : "🚩 標記待確認";
+      document.getElementById("q-extra").innerHTML = renderCustomExtra(q);
+
+      const userAns = state.answers[q.uid];
+      const showInstant = state.instantMode && !!userAns;
+      document.getElementById("q-options").innerHTML = ["A", "B", "C", "D"].map(letter => {
+        let cls = "option-btn";
+        if (showInstant) {
+          if (letter === q.answer) cls += " correct";
+          else if (letter === userAns && userAns !== q.answer) cls += " wrong";
+        } else if (userAns === letter) cls += " selected";
+        return `
+          <button class="${cls}" onclick="selectOption('${letter}')">
+            <span class="opt-letter">${letter}</span>
+            <span>${esc(q.options[letter])}</span>
+          </button>`;
+      }).join("");
+
+      const expEl = document.getElementById("q-instant-explain");
+      if (showInstant) {
+        const ok = userAns === q.answer;
+        expEl.className = `explain-box ${ok ? "is-correct" : "is-wrong"}`;
+        expEl.innerHTML = `
+          <div class="explain-head">
+            <span>${ok ? "✅ 答對了！" : `❌ 答錯了！正確答案為 (${q.answer})`}</span>
+            <span style="font-size:12.5px; opacity:0.85;">${ok ? "" : "已自動加入錯題本"}</span>
+          </div>
+          <div>${esc(q.explanation)}</div>
+          <div class="keypoint-bar">💡 考點速記：${esc(q.keyPoint)}</div>`;
+      } else {
+        expEl.className = "hidden";
+        expEl.innerHTML = "";
+      }
+
+      document.getElementById("btn-prev").disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById("btn-next");
+      if (state.currentIndex === state.questions.length - 1) {
+        nextBtn.textContent = "交卷批改 ✓";
+        nextBtn.onclick = () => submitQuiz();
+      } else {
+        nextBtn.textContent = "下一題 →";
+        nextBtn.onclick = () => moveQuestion(1);
+      }
+      renderNavGrid();
+    }
+
+    function selectOption(letter) {
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+      if (state.instantMode && state.answers[q.uid]) return;
+      state.answers[q.uid] = letter;
+      if (state.instantMode && letter !== q.answer) recordWrong(q.uid, letter);
+      renderQuestion();
+    }
+
+    function toggleFlag() {
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+      if (state.flags[q.uid]) delete state.flags[q.uid];
+      else state.flags[q.uid] = true;
+      renderQuestion();
+    }
+
+    function moveQuestion(delta) {
+      const next = state.currentIndex + delta;
+      if (next >= 0 && next < state.questions.length) {
+        state.currentIndex = next;
+        renderQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      state.currentIndex = idx;
+      renderQuestion();
+    }
+
+    function renderNavGrid() {
+      const multiYear = new Set(state.questions.map(q => q.year)).size > 1;
+      document.getElementById("quiz-nav-grid").innerHTML = state.questions.map((q, idx) => {
+        const ans = state.answers[q.uid];
+        let cls = "nav-cell";
+        if (idx === state.currentIndex) cls += " current";
+        if (state.instantMode && ans) cls += ans === q.answer ? " correct" : " wrong";
+        else if (ans) cls += " answered";
+        if (state.flags[q.uid]) cls += " flagged";
+        const label = multiYear ? `${String(q.year).slice(-2)}-${q.id}` : q.id;
+        return `<button class="${cls}" onclick="jumpToQuestion(${idx})" title="${q.year} 學年度第 ${q.id} 題">${label}</button>`;
+      }).join("");
+    }
+
+    /* Submit Quiz */
+    function submitQuiz(force = false) {
+      const unanswered = state.questions.filter(q => !state.answers[q.uid]).length;
+      if (!force && unanswered > 0) {
+        if (!confirm(`還有 ${unanswered} 題尚未作答，確定要交卷並查看答案詳解嗎？`)) return;
+      }
+      stopTimer();
+      state.submitted = true;
+      state.studyOnly = false;
+
+      let totalScore = 0, maxScore = 0, correctCount = 0;
+      state.questions.forEach(q => {
+        maxScore += q.points;
+        const userAns = state.answers[q.uid];
+        if (userAns === q.answer) {
+          correctCount++;
+          totalScore += q.points;
+        } else {
+          if (!state.instantMode || !userAns) recordWrong(q.uid, userAns || "未答");
+        }
+      });
+
+      addHistory({
+        time: new Date().toLocaleString("zh-TW"),
+        mode: document.getElementById("quiz-mode-label").textContent,
+        score: `${totalScore.toFixed(2)} / ${maxScore.toFixed(2)}`,
+        accuracy: `${Math.round((correctCount / state.questions.length) * 100)}%`,
+        correct: correctCount,
+        total: state.questions.length,
+        duration: formatTime(state.elapsedSeconds)
+      });
+
+      document.getElementById("nav-quiz").classList.add("hidden");
+      document.getElementById("nav-report").classList.remove("hidden");
+      state.reportFilter = "all";
+      renderReport();
+      switchView("report");
+    }
+
+    /* Report */
+    function renderReport() {
+      const qs = state.questions;
+      const summaryEl = document.getElementById("report-summary");
+
+      if (state.studyOnly) {
+        const yLabel = state.selectedYear === "all" ? "114＋115 歷屆合集" : `${state.selectedYear} 學年度`;
+        summaryEl.innerHTML = `
+          <div class="stat-card">
+            <div class="stat-label">完整詳解講義模式</div>
+            <div class="stat-val" style="color:var(--primary);">${qs.length} 題</div>
+            <div class="stat-sub">${yLabel}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">配分規則</div>
+            <div class="stat-val">100 分/卷</div>
+            <div class="stat-sub">教育 0.75/題（30 分）｜資訊 1.75/題（70 分）</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">跨年度錯題本</div>
+            <div class="stat-val" style="color:var(--danger);">${Object.keys(getWrongBook()).length} 題</div>
+            <div class="stat-sub">可於各題手動加入或移出錯題本</div>
+          </div>`;
+      } else {
+        let total = 0, max = 0, edu = 0, eduMax = 0, cs = 0, csMax = 0;
+        let correct = 0, wrong = 0, unanswered = 0;
+        qs.forEach(q => {
+          max += q.points;
+          if (q.section === "edu") eduMax += q.points; else csMax += q.points;
+          const ans = state.answers[q.uid];
+          if (!ans) unanswered++;
+          else if (ans === q.answer) {
+            correct++; total += q.points;
+            if (q.section === "edu") edu += q.points; else cs += q.points;
+          } else wrong++;
+        });
+        const acc = Math.round((correct / qs.length) * 100);
+        summaryEl.innerHTML = `
+          <div class="stat-card">
+            <div class="stat-label">總得分</div>
+            <div class="stat-val" style="color:var(--primary);">${total.toFixed(2)}</div>
+            <div class="stat-sub">滿分 ${max.toFixed(2)} 分（答對率 ${acc}%）</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">答題統計</div>
+            <div class="stat-val" style="color:var(--success);">${correct} <span style="font-size:16px;color:var(--danger);">/ 錯 ${wrong + unanswered}</span></div>
+            <div class="stat-sub">答錯 ${wrong} 題｜未答 ${unanswered} 題（皆已記入錯題本）</div>
+          </div>
+          ${eduMax > 0 ? `<div class="stat-card"><div class="stat-label">教育專業科目</div><div class="stat-val">${edu.toFixed(2)}</div><div class="stat-sub">滿分 ${eduMax.toFixed(2)} 分</div></div>` : ""}
+          ${csMax > 0 ? `<div class="stat-card"><div class="stat-label">資訊科技專業</div><div class="stat-val">${cs.toFixed(2)}</div><div class="stat-sub">滿分 ${csMax.toFixed(2)} 分</div></div>` : ""}
+          <div class="stat-card">
+            <div class="stat-label">作答耗時</div>
+            <div class="stat-val">${formatTime(state.elapsedSeconds)}</div>
+            <div class="stat-sub">已儲存至測驗紀錄</div>
+          </div>`;
+      }
+      setReportFilter(state.reportFilter);
+    }
+
+    function setReportFilter(f) {
+      state.reportFilter = f;
+      document.querySelectorAll("#report-filters button").forEach(btn => {
+        btn.className = `btn btn-sm ${btn.dataset.filter === f ? "btn-primary" : "btn-outline"}`;
+      });
+      renderReportList();
+    }
+
+    function renderReportList() {
+      const kw = (document.getElementById("report-search").value || "").trim().toLowerCase();
+      const wrongBook = getWrongBook();
+
+      const filtered = state.questions.filter(q => {
+        const ans = state.answers[q.uid];
+        const isCorrect = ans === q.answer;
+        const isUnanswered = !ans;
+        if (!state.studyOnly) {
+          if (state.reportFilter === "wrong" && isCorrect) return false;
+          if (state.reportFilter === "unanswered" && !isUnanswered) return false;
+          if (state.reportFilter === "correct" && !isCorrect) return false;
+        }
+        if (state.reportFilter === "edu" && q.section !== "edu") return false;
+        if (state.reportFilter === "cs" && q.section !== "cs") return false;
+        if (kw) {
+          const blob = `${q.year} ${q.id} ${q.topic} ${q.question} ${q.explanation} ${q.keyPoint} ${Object.values(q.options).join(" ")}`.toLowerCase();
+          if (!blob.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById("report-list");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="card empty-state">找不到符合篩選條件的題目。</div>`;
+        return;
+      }
+      listEl.innerHTML = filtered.map(q => renderReviewCard(q, state.answers[q.uid], !!wrongBook[q.uid], state.studyOnly)).join("");
+    }
+
+    function renderReviewCard(q, userAns, inWrongBook, isStudyOnly, wrongMeta = null) {
+      const isCorrect = !isStudyOnly && userAns === q.answer;
+      const isUnanswered = !isStudyOnly && !userAns;
+      const borderCls = isStudyOnly ? "" : (isCorrect ? "border-correct" : (isUnanswered ? "border-unanswered" : "border-wrong"));
+      const extraHtml = renderCustomExtra(q);
+
+      const optionsHtml = ["A", "B", "C", "D"].map(letter => {
+        const isAns = letter === q.answer;
+        const isUserWrong = !isStudyOnly && userAns === letter && !isAns;
+        let bg = "transparent", color = "var(--text)", fw = "400";
+        if (isAns) { bg = "var(--success-soft)"; color = "var(--success)"; fw = "700"; }
+        else if (isUserWrong) { bg = "var(--danger-soft)"; color = "var(--danger)"; fw = "700"; }
+        return `
+          <div style="padding:7px 11px; border-radius:8px; background:${bg}; color:${color}; font-weight:${fw}; margin-bottom:4px; font-size:14.5px;">
+            (${letter}) ${esc(q.options[letter])}
+            ${isAns ? " ✅" : ""}${isUserWrong ? " ❌（你的作答）" : ""}
+          </div>`;
+      }).join("");
+
+      return `
+        <article class="review-item ${borderCls}">
+          <div class="q-meta">
+            <div class="q-pills">
+              <span class="pill year">${q.year} 學年度</span>
+              <span class="pill ${q.section}">${q.sectionName}</span>
+              <span class="pill">${esc(q.topic)}</span>
+              <span class="pill">${q.points} 分</span>
+              ${wrongMeta ? `<span class="pill" style="background:var(--danger-soft);color:var(--danger);border-color:var(--danger);">累計錯誤 ${wrongMeta.count} 次｜上次：${esc(wrongMeta.lastWrongAns)}</span>` : ""}
+            </div>
+            <button class="btn btn-outline btn-sm no-print" onclick="${wrongMeta ? `removeWrong('${q.uid}')` : `toggleWrongManual('${q.uid}')`}">
+              ${wrongMeta ? "✅ 已熟練，移出錯題本" : (inWrongBook ? "📕 已在錯題本（點此移出）" : "➕ 加入錯題本")}
+            </button>
+          </div>
+
+          <h3 style="margin:0 0 12px; font-size:17px; white-space:pre-line;">[${q.year} 年第 ${q.id} 題] ${esc(q.question)}</h3>
+          ${extraHtml}
+          <div>${optionsHtml}</div>
+
+          <div class="ans-compare">
+            ${!isStudyOnly ? `<span class="ans-chip ${isCorrect ? "ok" : "bad"}">你的作答：${userAns ? `(${userAns})` : "未作答"}</span>` : ""}
+            <span class="ans-chip ok">正確答案：(${q.answer})</span>
+          </div>
+
+          <div class="explain-box ${isStudyOnly ? "" : (isCorrect ? "is-correct" : "is-wrong")}" style="margin-top:8px;">
+            <div style="font-weight:800; margin-bottom:4px;">📝 題目重點詳解</div>
+            <div style="font-size:14.5px;">${esc(q.explanation)}</div>
+            <div class="keypoint-bar">💡 考點速記：${esc(q.keyPoint)}</div>
+          </div>
+        </article>`;
+    }
+
+    /* Wrong Book */
+    function setWbFilter(f) {
+      state.wbFilter = f;
+      document.querySelectorAll("#wb-filters button").forEach(btn => {
+        btn.className = `btn btn-sm ${btn.dataset.wb === f ? "btn-primary" : "btn-outline"}`;
+      });
+      renderWrongBook();
+    }
+
+    function renderWrongBook() {
+      const book = getWrongBook();
+      const totalWrong = Object.keys(book).length;
+      const kw = (document.getElementById("wb-search").value || "").trim().toLowerCase();
+
+      document.getElementById("wb-retry-btn").disabled = totalWrong === 0;
+      document.getElementById("wrong-book-subtitle").textContent =
+        `目前跨年度共收錄 ${totalWrong} 題錯題（永久儲存在本機瀏覽器中，可隨時重練或匯出備份）。`;
+
+      const qs = ALL_QUESTIONS.filter(q => {
+        if (!book[q.uid]) return false;
+        if (state.wbFilter === "y115" && q.year !== 115) return false;
+        if (state.wbFilter === "y114" && q.year !== 114) return false;
+        if (state.wbFilter === "edu" && q.section !== "edu") return false;
+        if (state.wbFilter === "cs" && q.section !== "cs") return false;
+        if (kw) {
+          const blob = `${q.year} ${q.id} ${q.topic} ${q.question} ${q.explanation} ${q.keyPoint}`.toLowerCase();
+          if (!blob.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById("wrong-book-list");
+      if (qs.length === 0) {
+        listEl.innerHTML = `<div class="card empty-state">${totalWrong === 0 ? "🎉 目前沒有錯題紀錄！完成測驗後，答錯的題目會自動記錄在這裡。" : "找不到符合條件的錯題。"}</div>`;
+        return;
+      }
+      listEl.innerHTML = qs.map(q => renderReviewCard(q, null, true, true, book[q.uid])).join("");
+    }
+
+    function clearWrongBook() {
+      if (!confirm("確定要清空所有跨年度錯題紀錄嗎？此動作無法復原。")) return;
+      saveWrongBook({});
+      renderWrongBook();
+    }
+
+    function exportWrongBook() {
+      const data = JSON.stringify(getWrongBook(), null, 2);
+      const blob = new Blob([data], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `taipei_it_wrong_book_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importWrongBook(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          saveWrongBook({ ...getWrongBook(), ...imported });
+          renderWrongBook();
+          alert("錯題本匯入成功！");
+        } catch {
+          alert("匯入失敗：JSON 格式不正確。");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function renderHistory() {
+      const list = getHistory();
+      const el = document.getElementById("history-list");
+      if (list.length === 0) {
+        el.innerHTML = "尚無測驗紀錄。完成任一測驗後將自動顯示成績與答對率。";
+        return;
+      }
+      el.innerHTML = list.map(h => `
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:10px 0; border-bottom:1px solid var(--border);">
+          <div><strong>${esc(h.mode)}</strong> <span style="color:var(--text-muted); font-size:12.5px;">（${esc(h.time)}）</span></div>
+          <div>得分：<strong style="color:var(--primary);">${esc(h.score)}</strong>｜答對 ${h.correct}/${h.total}（${esc(h.accuracy)}）｜耗時 ${esc(h.duration)}</div>
+        </div>`).join("");
+    }
+
+    document.addEventListener("keydown", e => {
+      if (state.view !== "quiz") return;
+      if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      const key = e.key.toUpperCase();
+      if (["A", "B", "C", "D"].includes(key)) selectOption(key);
+      else if (["1", "2", "3", "4"].includes(key)) selectOption(["A", "B", "C", "D"][Number(key) - 1]);
+      else if (e.key === "ArrowLeft") moveQuestion(-1);
+      else if (e.key === "ArrowRight") moveQuestion(1);
+    });
+
+    initTheme();
+    selectYear("115");
+    updateWrongBadges();
+    renderHistory();
+  </script>
+</body>
+</html>
