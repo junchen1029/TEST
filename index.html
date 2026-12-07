@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>臺北市國中正式教師聯甄｜資訊科技 歷屆測驗詳解系統（114–115 學年度）</title>
+  <title>臺北市國中正式教師聯甄｜資訊科技 歷屆測驗詳解系統（112・114・115 學年度）</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -520,10 +520,10 @@
     <!-- HOME VIEW -->
     <section id="view-home">
       <div class="hero">
-        <h1>臺北市市立國民中學正式教師聯合甄選｜資訊科技科（114–115 學年度）</h1>
-        <p>完整收錄 114、115 學年度共 160 題官方試題與釋疑修訂後標準答案，支援依年度模擬考、分科練習、即時詳解、逐題考點速記與跨年度永久錯題本。</p>
+        <h1>臺北市市立國民中學正式教師聯合甄選｜資訊科技科（112・114・115 學年度）</h1>
+        <p>完整收錄 112（含一般科與全英雙語科）、114、115 學年度共 280 題不重複官方試題與標準答案詳解，支援依年度模擬考、分科練習、即時詳解、逐題考點速記與跨年度永久錯題本。</p>
         <div class="hero-stats">
-          <div class="hero-pill">📚 題庫總量：160 題（115 年 80 題 ＋ 114 年 80 題）</div>
+          <div class="hero-pill">📚 題庫總量：280 題（115 年 80｜114 年 80｜112 一般 80｜112 雙語全英 40）</div>
           <div class="hero-pill">📘 教育專業：0.75 分/題（每卷 30 分）</div>
           <div class="hero-pill">💻 資訊科技：1.75 分/題（每卷 70 分）</div>
           <div class="hero-pill">✅ 已同步 114 年官方釋疑（第 65 題答案更正為 C）</div>
@@ -539,7 +539,9 @@
         <div class="year-tabs" id="year-tabs">
           <button class="year-tab active" data-year="115" onclick="selectYear('115')">115 學年度（80 題）</button>
           <button class="year-tab" data-year="114" onclick="selectYear('114')">114 學年度（80 題）</button>
-          <button class="year-tab" data-year="all" onclick="selectYear('all')">114＋115 歷屆合集（160 題）</button>
+          <button class="year-tab" data-year="112" onclick="selectYear('112')">112 資訊科技（80 題）</button>
+          <button class="year-tab" data-year="112bi" onclick="selectYear('112bi')">112 資訊雙語（80 題）</button>
+          <button class="year-tab" data-year="all" onclick="selectYear('all')">歷屆全集（280 題）</button>
         </div>
       </div>
 
@@ -711,6 +713,8 @@
             <button class="btn btn-primary btn-sm" data-wb="all" onclick="setWbFilter('all')">全部錯題</button>
             <button class="btn btn-outline btn-sm" data-wb="y115" onclick="setWbFilter('y115')">115 學年度</button>
             <button class="btn btn-outline btn-sm" data-wb="y114" onclick="setWbFilter('y114')">114 學年度</button>
+            <button class="btn btn-outline btn-sm" data-wb="y112" onclick="setWbFilter('y112')">112 一般</button>
+            <button class="btn btn-outline btn-sm" data-wb="y112bi" onclick="setWbFilter('y112bi')">112 雙語</button>
             <button class="btn btn-outline btn-sm" data-wb="edu" onclick="setWbFilter('edu')">教育專業</button>
             <button class="btn btn-outline btn-sm" data-wb="cs" onclick="setWbFilter('cs')">資訊科技</button>
           </div>
@@ -726,16 +730,28 @@
   <script src="questions_cs.js"></script>
   <script src="questions_114_edu.js"></script>
   <script src="questions_114_cs.js"></script>
+  <script src="questions_112_edu.js"></script>
+  <script src="questions_112_cs.js"></script>
+  <script src="questions_112_cs_bi.js"></script>
   <script>
-    function attachYear(arr, year) {
-      return (arr || []).map(q => ({ ...q, year, uid: `${year}-${q.id}` }));
+    function attachMeta(arr, year, track, tagLabel) {
+      return (arr || []).map(q => ({
+        ...q,
+        year,
+        track,
+        yearLabel: tagLabel,
+        uid: `${track}-${q.id}`
+      }));
     }
 
     const ALL_QUESTIONS = [
-      ...attachYear(window.EDU_QUESTIONS, 115),
-      ...attachYear(window.CS_QUESTIONS, 115),
-      ...attachYear(window.EDU_114_QUESTIONS, 114),
-      ...attachYear(window.CS_114_QUESTIONS, 114)
+      ...attachMeta(window.EDU_QUESTIONS, 115, "115", "115 學年度"),
+      ...attachMeta(window.CS_QUESTIONS, 115, "115", "115 學年度"),
+      ...attachMeta(window.EDU_114_QUESTIONS, 114, "114", "114 學年度"),
+      ...attachMeta(window.CS_114_QUESTIONS, 114, "114", "114 學年度"),
+      ...attachMeta(window.EDU_112_QUESTIONS, 112, "112", "112 學年度"),
+      ...attachMeta(window.CS_112_QUESTIONS, 112, "112", "112 資訊科技"),
+      ...attachMeta(window.CS_112_BI_QUESTIONS, 112, "112bi", "112 資訊雙語")
     ];
 
     const STORAGE_WRONG = "tp_it_wrong_book_v2";
@@ -776,9 +792,24 @@
     };
 
     function getYearPool(yearKey = state.selectedYear) {
-      if (yearKey === "115") return ALL_QUESTIONS.filter(q => q.year === 115);
-      if (yearKey === "114") return ALL_QUESTIONS.filter(q => q.year === 114);
+      if (yearKey === "115") return ALL_QUESTIONS.filter(q => q.track === "115");
+      if (yearKey === "114") return ALL_QUESTIONS.filter(q => q.track === "114");
+      if (yearKey === "112") return ALL_QUESTIONS.filter(q => q.track === "112");
+      if (yearKey === "112bi") {
+        return [
+          ...ALL_QUESTIONS.filter(q => q.track === "112" && q.section === "edu"),
+          ...ALL_QUESTIONS.filter(q => q.track === "112bi")
+        ];
+      }
       return [...ALL_QUESTIONS];
+    }
+
+    function getYearDisplayName(yearKey = state.selectedYear) {
+      if (yearKey === "115") return "115 學年度";
+      if (yearKey === "114") return "114 學年度";
+      if (yearKey === "112") return "112 學年度（資訊科技）";
+      if (yearKey === "112bi") return "112 學年度（資訊科技雙語）";
+      return "112・114・115 歷屆全集";
     }
 
     function selectYear(yearKey) {
@@ -786,17 +817,18 @@
       document.querySelectorAll("#year-tabs .year-tab").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.year === yearKey);
       });
-      const label = yearKey === "all" ? "114＋115 歷屆合集" : `${yearKey} 學年度`;
-      const total = getYearPool(yearKey).length;
-      const half = total / 2;
-      document.getElementById("selected-year-hint").textContent = `目前選擇：${label}（共 ${total} 題）`;
-      document.getElementById("card-all-title").textContent = `${label}全卷模擬（${total} 題）`;
+      const label = getYearDisplayName(yearKey);
+      const pool = getYearPool(yearKey);
+      const eduCnt = pool.filter(q => q.section === "edu").length;
+      const csCnt = pool.filter(q => q.section === "cs").length;
+      document.getElementById("selected-year-hint").textContent = `目前選擇：${label}（共 ${pool.length} 題）`;
+      document.getElementById("card-all-title").textContent = `${label}全卷模擬（${pool.length} 題）`;
       document.getElementById("card-all-desc").textContent = yearKey === "all"
-        ? "一次挑戰 114 與 115 兩年共 160 題歷屆試題（200 分鐘），交卷後產出分科成績與詳解。"
+        ? "一次挑戰 112（一般＋雙語）、114、115 共 280 題不重複歷屆試題，交卷後產出分科成績與詳解。"
         : "比照正式考試配分（滿分 100 分）與 100 分鐘倒數計時，交卷後產出完整成績單、逐題詳解並自動收錄錯題。";
-      document.getElementById("card-edu-title").textContent = `教育專業科目（${half} 題）`;
-      document.getElementById("card-cs-title").textContent = `資訊科技專業（${half} 題）`;
-      document.getElementById("study-all-title").textContent = `📖 直接瀏覽 ${label}完整詳解講義（${total} 題）`;
+      document.getElementById("card-edu-title").textContent = `教育專業科目（${eduCnt} 題）`;
+      document.getElementById("card-cs-title").textContent = `資訊科技專業（${csCnt} 題）`;
+      document.getElementById("study-all-title").textContent = `📖 直接瀏覽 ${label}完整詳解講義（${pool.length} 題）`;
     }
 
     /* Storage Helpers */
@@ -1015,6 +1047,41 @@
             </table>
           </div>`;
       }
+      if (q.customGraphic === "q112_63_flowchart") {
+        return `
+          <div class="q-visual-box" style="text-align:center;">
+            <svg viewBox="0 0 560 110" style="max-width:540px; width:100%; height:auto;">
+              <g fill="none" stroke="currentColor" stroke-width="2" font-family="Noto Sans TC, sans-serif" font-size="14" font-weight="700">
+                <text x="20" y="60" fill="currentColor" stroke="none">(A)</text>
+                <path d="M55,25 L95,25 A30,30 0 0,1 95,85 L55,85 Z" />
+                <text x="155" y="60" fill="currentColor" stroke="none">(B)</text>
+                <polygon points="205,25 275,25 260,85 190,85" />
+                <text x="300" y="60" fill="currentColor" stroke="none">(C)</text>
+                <polygon points="375,20 420,55 375,90 330,55" />
+                <text x="440" y="60" fill="currentColor" stroke="none">(D)</text>
+                <polygon points="475,25 545,25 533,85 487,85" />
+              </g>
+            </svg>
+          </div>`;
+      }
+      if (q.customGraphic === "q112_78_excel") {
+        return `
+          <div class="q-visual-box">
+            <table class="q-table center" style="font-size:12.5px;">
+              <tr><th>列\\欄</th><th>A (NO)</th><th>B (Name)</th><th>C (數學)</th><th>D (Chin)</th><th>E (總分)</th><th>F (平均)</th><th>I (分數範圍)</th><th>J (人數)</th></tr>
+              <tr><td>2</td><td>401</td><td>Fish1</td><td>77</td><td>67</td><td>144</td><td>72</td><td><strong>分數範圍</strong></td><td><strong>人數</strong></td></tr>
+              <tr><td>3</td><td>402</td><td>Fish2</td><td>67</td><td>87</td><td>154</td><td>77</td><td>100~90</td><td>2</td></tr>
+              <tr><td>4</td><td>403</td><td>Fish3</td><td>90</td><td>67</td><td>157</td><td>78.5</td><td>89~80</td><td>1</td></tr>
+              <tr><td>5</td><td>404</td><td>Fish4</td><td>92</td><td>79</td><td>171</td><td>85.5</td><td>79~71</td><td>1</td></tr>
+              <tr><td>6</td><td>405</td><td>Fish5</td><td>87</td><td>87</td><td>174</td><td>87</td><td>69-60</td><td>4</td></tr>
+              <tr><td>7</td><td>406</td><td>Fish6</td><td>66</td><td>65</td><td>131</td><td>65.5</td><td>59-0</td><td>2</td></tr>
+              <tr><td>8</td><td>407</td><td>Fish7</td><td>65</td><td>44</td><td>109</td><td>54.5</td><td colspan="2" rowspan="4" style="color:var(--text-muted);">（C2:C11 為 10 位學生數學成績）</td></tr>
+              <tr><td>9</td><td>408</td><td>Fish8</td><td>43</td><td>55</td><td>98</td><td>49</td></tr>
+              <tr><td>10</td><td>409</td><td>Fish9</td><td>34</td><td>77</td><td>111</td><td>55.5</td></tr>
+              <tr><td>11</td><td>410</td><td>Fish10</td><td>60</td><td>66</td><td>126</td><td>63</td></tr>
+            </table>
+          </div>`;
+      }
       return "";
     }
 
@@ -1024,7 +1091,7 @@
       let pool = [];
       let label = "";
       let durationSec = 6000;
-      const yearLabel = state.selectedYear === "all" ? "114＋115 歷屆" : `${state.selectedYear} 學年度`;
+      const yearLabel = getYearDisplayName(state.selectedYear);
 
       if (mode === "wrong") {
         const book = getWrongBook();
@@ -1040,7 +1107,7 @@
         if (mode === "all") {
           pool = [...base];
           label = `${yearLabel}全卷模擬（${pool.length} 題）`;
-          durationSec = pool.length === 160 ? 200 * 60 : 100 * 60;
+          durationSec = pool.length > 80 ? pool.length * 75 : 100 * 60;
         } else if (mode === "edu") {
           pool = base.filter(q => q.section === "edu");
           label = `${yearLabel}教育專業（${pool.length} 題）`;
@@ -1128,7 +1195,7 @@
 
       const answeredCount = Object.keys(state.answers).length;
       document.getElementById("quiz-progress-text").textContent = `已作答 ${answeredCount} / ${state.questions.length}`;
-      document.getElementById("q-year-pill").textContent = `${q.year} 學年度`;
+      document.getElementById("q-year-pill").textContent = q.yearLabel;
       document.getElementById("q-index-pill").textContent = `第 ${state.currentIndex + 1} / ${state.questions.length} 題（原卷第 ${q.id} 題）`;
 
       const secPill = document.getElementById("q-section-pill");
@@ -1137,7 +1204,7 @@
 
       document.getElementById("q-topic-pill").textContent = q.topic;
       document.getElementById("q-points-pill").textContent = `${q.points} 分`;
-      document.getElementById("q-text").textContent = `[${q.year} 年第 ${q.id} 題] ${q.question}`;
+      document.getElementById("q-text").textContent = `[${q.yearLabel} 第 ${q.id} 題] ${q.question}`;
 
       document.getElementById("btn-flag").textContent = state.flags[q.uid] ? "🟠 已標記待確認" : "🚩 標記待確認";
       document.getElementById("q-extra").innerHTML = renderCustomExtra(q);
@@ -1216,7 +1283,7 @@
     }
 
     function renderNavGrid() {
-      const multiYear = new Set(state.questions.map(q => q.year)).size > 1;
+      const multiTrack = new Set(state.questions.map(q => q.track)).size > 1;
       document.getElementById("quiz-nav-grid").innerHTML = state.questions.map((q, idx) => {
         const ans = state.answers[q.uid];
         let cls = "nav-cell";
@@ -1224,8 +1291,8 @@
         if (state.instantMode && ans) cls += ans === q.answer ? " correct" : " wrong";
         else if (ans) cls += " answered";
         if (state.flags[q.uid]) cls += " flagged";
-        const label = multiYear ? `${String(q.year).slice(-2)}-${q.id}` : q.id;
-        return `<button class="${cls}" onclick="jumpToQuestion(${idx})" title="${q.year} 學年度第 ${q.id} 題">${label}</button>`;
+        const label = multiTrack ? `${q.track === "112bi" ? "雙" : String(q.year).slice(-2)}-${q.id}` : q.id;
+        return `<button class="${cls}" onclick="jumpToQuestion(${idx})" title="${q.yearLabel} 第 ${q.id} 題">${label}</button>`;
       }).join("");
     }
 
@@ -1274,7 +1341,7 @@
       const summaryEl = document.getElementById("report-summary");
 
       if (state.studyOnly) {
-        const yLabel = state.selectedYear === "all" ? "114＋115 歷屆合集" : `${state.selectedYear} 學年度`;
+        const yLabel = getYearDisplayName(state.selectedYear);
         summaryEl.innerHTML = `
           <div class="stat-card">
             <div class="stat-label">完整詳解講義模式</div>
@@ -1388,7 +1455,7 @@
         <article class="review-item ${borderCls}">
           <div class="q-meta">
             <div class="q-pills">
-              <span class="pill year">${q.year} 學年度</span>
+              <span class="pill year">${q.yearLabel}</span>
               <span class="pill ${q.section}">${q.sectionName}</span>
               <span class="pill">${esc(q.topic)}</span>
               <span class="pill">${q.points} 分</span>
@@ -1399,7 +1466,7 @@
             </button>
           </div>
 
-          <h3 style="margin:0 0 12px; font-size:17px; white-space:pre-line;">[${q.year} 年第 ${q.id} 題] ${esc(q.question)}</h3>
+          <h3 style="margin:0 0 12px; font-size:17px; white-space:pre-line;">[${q.yearLabel} 第 ${q.id} 題] ${esc(q.question)}</h3>
           ${extraHtml}
           <div>${optionsHtml}</div>
 
@@ -1436,12 +1503,14 @@
 
       const qs = ALL_QUESTIONS.filter(q => {
         if (!book[q.uid]) return false;
-        if (state.wbFilter === "y115" && q.year !== 115) return false;
-        if (state.wbFilter === "y114" && q.year !== 114) return false;
+        if (state.wbFilter === "y115" && q.track !== "115") return false;
+        if (state.wbFilter === "y114" && q.track !== "114") return false;
+        if (state.wbFilter === "y112" && q.track !== "112") return false;
+        if (state.wbFilter === "y112bi" && q.track !== "112bi") return false;
         if (state.wbFilter === "edu" && q.section !== "edu") return false;
         if (state.wbFilter === "cs" && q.section !== "cs") return false;
         if (kw) {
-          const blob = `${q.year} ${q.id} ${q.topic} ${q.question} ${q.explanation} ${q.keyPoint}`.toLowerCase();
+          const blob = `${q.yearLabel} ${q.id} ${q.topic} ${q.question} ${q.explanation} ${q.keyPoint}`.toLowerCase();
           if (!blob.includes(kw)) return false;
         }
         return true;
