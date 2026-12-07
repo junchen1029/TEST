@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>臺北市國中正式教師聯甄｜資訊科技 歷屆測驗詳解系統（111・112・114・115 學年度）</title>
+  <title>雙北國中正式教師聯甄｜資訊科技 歷屆測驗詳解系統（臺北市＋新北市 560 題）</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -501,7 +501,7 @@
   <header>
     <div class="header-inner">
       <div class="brand" onclick="switchView('home')">
-        <span class="brand-badge">北市國中教甄</span>
+        <span class="brand-badge">雙北國中教甄</span>
         <span class="brand-title">資訊科技 歷屆測驗詳解系統</span>
       </div>
       <div class="nav-actions">
@@ -520,29 +520,31 @@
     <!-- HOME VIEW -->
     <section id="view-home">
       <div class="hero">
-        <h1>臺北市市立國民中學正式教師聯合甄選｜資訊科技科（111・112・114・115 學年度）</h1>
-        <p>完整收錄 111、112（一般科＋雙語全英科）、114、115 學年度共 360 題不重複官方試題與標準答案詳解，支援依年度模擬考、分科練習、即時詳解、逐題考點速記與跨年度永久錯題本。</p>
+        <h1>臺北市＆新北市市立國民中學教師聯合甄選｜資訊科技科（111–115 學年度）</h1>
+        <p>完整收錄臺北市（111、112 一般＋雙語、114、115 共 360 題）與新北市（111–115 共 200 題），合計 560 題不重複歷屆試題與逐題重點詳解，支援雙北縣市切換、模擬考計時、即時詳解與跨年度錯題本。</p>
         <div class="hero-stats">
-          <div class="hero-pill">📚 題庫總量：360 題（115｜114｜112一般＋雙語｜111）</div>
-          <div class="hero-pill">📘 教育專業：0.75 分/題（每卷 30 分）</div>
-          <div class="hero-pill">💻 資訊科技：1.75 分/題（每卷 70 分）</div>
-          <div class="hero-pill">✅ 已同步 114 年官方釋疑（第 65 題答案更正為 C）</div>
+          <div class="hero-pill">📚 題庫總量：560 題（臺北市 360 題 ＋ 新北市 200 題）</div>
+          <div class="hero-pill">🏛️ 臺北市：教育專業 30 分 ＋ 資訊科技 70 分（80 題/卷）</div>
+          <div class="hero-pill">🏙️ 新北市：資訊科技專業科目 100 分（40 題/卷，每題 2.5 分）</div>
         </div>
       </div>
 
-      <!-- Year Selector -->
-      <div class="year-bar">
-        <div>
-          <strong style="font-size:15px;">📅 選擇作答年度：</strong>
-          <span style="font-size:13.5px; color:var(--text-muted);" id="selected-year-hint">目前選擇：115 學年度（80 題）</span>
+      <!-- City & Year Selector -->
+      <div class="year-bar" style="flex-direction:column; align-items:stretch; gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <div>
+            <strong style="font-size:15px;">🗺️ 選擇縣市：</strong>
+            <span style="font-size:13.5px; color:var(--text-muted);" id="selected-year-hint">目前選擇：臺北市 115 學年度（80 題）</span>
+          </div>
+          <div class="year-tabs" id="city-tabs">
+            <button class="year-tab active" data-city="tp" onclick="selectCity('tp')">🏛️ 臺北市（360 題）</button>
+            <button class="year-tab" data-city="ntpc" onclick="selectCity('ntpc')">🏙️ 新北市（200 題）</button>
+            <button class="year-tab" data-city="both" onclick="selectCity('both')">🔥 雙北全部（560 題）</button>
+          </div>
         </div>
-        <div class="year-tabs" id="year-tabs">
-          <button class="year-tab active" data-year="115" onclick="selectYear('115')">115 學年度（80 題）</button>
-          <button class="year-tab" data-year="114" onclick="selectYear('114')">114 學年度（80 題）</button>
-          <button class="year-tab" data-year="112" onclick="selectYear('112')">112 資訊科技（80 題）</button>
-          <button class="year-tab" data-year="112bi" onclick="selectYear('112bi')">112 資訊雙語（80 題）</button>
-          <button class="year-tab" data-year="111" onclick="selectYear('111')">111 學年度（80 題）</button>
-          <button class="year-tab" data-year="all" onclick="selectYear('all')">歷屆全集（360 題）</button>
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-top:10px; border-top:1px solid var(--border);">
+          <strong style="font-size:14px;">📅 選擇年度／試卷：</strong>
+          <div class="year-tabs" id="year-tabs"></div>
         </div>
       </div>
 
@@ -567,13 +569,13 @@
           <button class="btn btn-primary" id="btn-mode-all" onclick="startQuiz('all')">開始全卷模擬考</button>
         </div>
 
-        <div class="mode-card">
+        <div class="mode-card" id="card-edu-box">
           <div>
             <span class="mode-tag">分科練習</span>
             <h3 id="card-edu-title">教育專業科目（40 題）</h3>
             <p>涵蓋教育法規、教育行政、教育心理、測驗評量、課程發展與十二年國教（每題 0.75 分）。</p>
           </div>
-          <button class="btn btn-primary" onclick="startQuiz('edu')">練習教育專業科目</button>
+          <button class="btn btn-primary" id="btn-mode-edu" onclick="startQuiz('edu')">練習教育專業科目</button>
         </div>
 
         <div class="mode-card">
@@ -712,11 +714,8 @@
         <div class="filter-bar" style="margin-top:14px; margin-bottom:0;">
           <div class="filter-group" id="wb-filters">
             <button class="btn btn-primary btn-sm" data-wb="all" onclick="setWbFilter('all')">全部錯題</button>
-            <button class="btn btn-outline btn-sm" data-wb="y115" onclick="setWbFilter('y115')">115 學年度</button>
-            <button class="btn btn-outline btn-sm" data-wb="y114" onclick="setWbFilter('y114')">114 學年度</button>
-            <button class="btn btn-outline btn-sm" data-wb="y112" onclick="setWbFilter('y112')">112 一般</button>
-            <button class="btn btn-outline btn-sm" data-wb="y112bi" onclick="setWbFilter('y112bi')">112 雙語</button>
-            <button class="btn btn-outline btn-sm" data-wb="y111" onclick="setWbFilter('y111')">111 學年度</button>
+            <button class="btn btn-outline btn-sm" data-wb="city_tp" onclick="setWbFilter('city_tp')">🏛️ 臺北市</button>
+            <button class="btn btn-outline btn-sm" data-wb="city_ntpc" onclick="setWbFilter('city_ntpc')">🏙️ 新北市</button>
             <button class="btn btn-outline btn-sm" data-wb="edu" onclick="setWbFilter('edu')">教育專業</button>
             <button class="btn btn-outline btn-sm" data-wb="cs" onclick="setWbFilter('cs')">資訊科技</button>
           </div>
@@ -737,10 +736,16 @@
   <script src="questions_112_cs_bi.js"></script>
   <script src="questions_111_edu.js"></script>
   <script src="questions_111_cs.js"></script>
+  <script src="questions_ntpc_115.js"></script>
+  <script src="questions_ntpc_114.js"></script>
+  <script src="questions_ntpc_113.js"></script>
+  <script src="questions_ntpc_112.js"></script>
+  <script src="questions_ntpc_111.js"></script>
   <script>
-    function attachMeta(arr, year, track, tagLabel) {
+    function attachMeta(arr, city, year, track, tagLabel) {
       return (arr || []).map(q => ({
         ...q,
+        city,
         year,
         track,
         yearLabel: tagLabel,
@@ -749,15 +754,20 @@
     }
 
     const ALL_QUESTIONS = [
-      ...attachMeta(window.EDU_QUESTIONS, 115, "115", "115 學年度"),
-      ...attachMeta(window.CS_QUESTIONS, 115, "115", "115 學年度"),
-      ...attachMeta(window.EDU_114_QUESTIONS, 114, "114", "114 學年度"),
-      ...attachMeta(window.CS_114_QUESTIONS, 114, "114", "114 學年度"),
-      ...attachMeta(window.EDU_112_QUESTIONS, 112, "112", "112 學年度"),
-      ...attachMeta(window.CS_112_QUESTIONS, 112, "112", "112 資訊科技"),
-      ...attachMeta(window.CS_112_BI_QUESTIONS, 112, "112bi", "112 資訊雙語"),
-      ...attachMeta(window.EDU_111_QUESTIONS, 111, "111", "111 學年度"),
-      ...attachMeta(window.CS_111_QUESTIONS, 111, "111", "111 學年度")
+      ...attachMeta(window.EDU_QUESTIONS, "tp", 115, "115", "北市 115"),
+      ...attachMeta(window.CS_QUESTIONS, "tp", 115, "115", "北市 115"),
+      ...attachMeta(window.EDU_114_QUESTIONS, "tp", 114, "114", "北市 114"),
+      ...attachMeta(window.CS_114_QUESTIONS, "tp", 114, "114", "北市 114"),
+      ...attachMeta(window.EDU_112_QUESTIONS, "tp", 112, "112", "北市 112"),
+      ...attachMeta(window.CS_112_QUESTIONS, "tp", 112, "112", "北市 112 資訊"),
+      ...attachMeta(window.CS_112_BI_QUESTIONS, "tp", 112, "112bi", "北市 112 雙語"),
+      ...attachMeta(window.EDU_111_QUESTIONS, "tp", 111, "111", "北市 111"),
+      ...attachMeta(window.CS_111_QUESTIONS, "tp", 111, "111", "北市 111"),
+      ...attachMeta(window.NTPC_115_QUESTIONS, "ntpc", 115, "ntpc115", "新北 115"),
+      ...attachMeta(window.NTPC_114_QUESTIONS, "ntpc", 114, "ntpc114", "新北 114"),
+      ...attachMeta(window.NTPC_113_QUESTIONS, "ntpc", 113, "ntpc113", "新北 113"),
+      ...attachMeta(window.NTPC_112_QUESTIONS, "ntpc", 112, "ntpc112", "新北 112"),
+      ...attachMeta(window.NTPC_111_QUESTIONS, "ntpc", 111, "ntpc111", "新北 111")
     ];
 
     const STORAGE_WRONG = "tp_it_wrong_book_v2";
@@ -780,7 +790,8 @@
 
     let state = {
       view: "home",
-      selectedYear: "115", // "115" | "114" | "all"
+      selectedCity: "tp", // "tp" | "ntpc" | "both"
+      selectedYear: "115",
       mode: "all",
       instantMode: false,
       questions: [],
@@ -797,6 +808,41 @@
       wbFilter: "all"
     };
 
+    const CITY_TABS = {
+      tp: [
+        { key: "115", label: "北市 115（80 題）" },
+        { key: "114", label: "北市 114（80 題）" },
+        { key: "112", label: "北市 112 資訊（80 題）" },
+        { key: "112bi", label: "北市 112 雙語（80 題）" },
+        { key: "111", label: "北市 111（80 題）" },
+        { key: "tp_all", label: "北市歷屆全集（360 題）" }
+      ],
+      ntpc: [
+        { key: "ntpc115", label: "新北 115（40 題）" },
+        { key: "ntpc114", label: "新北 114（40 題）" },
+        { key: "ntpc113", label: "新北 113（40 題）" },
+        { key: "ntpc112", label: "新北 112（40 題）" },
+        { key: "ntpc111", label: "新北 111（40 題）" },
+        { key: "ntpc_all", label: "新北 111–115 全集（200 題）" }
+      ],
+      both: [
+        { key: "both_all", label: "雙北 111–115 全集（560 題）" },
+        { key: "both_cs", label: "雙北純資訊科技（400 題）" }
+      ]
+    };
+
+    function selectCity(cityKey) {
+      state.selectedCity = cityKey;
+      document.querySelectorAll("#city-tabs .year-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.city === cityKey);
+      });
+      const tabs = CITY_TABS[cityKey] || CITY_TABS.tp;
+      document.getElementById("year-tabs").innerHTML = tabs.map((t, i) =>
+        `<button class="year-tab ${i === 0 ? "active" : ""}" data-year="${t.key}" onclick="selectYear('${t.key}')">${t.label}</button>`
+      ).join("");
+      selectYear(tabs[0].key);
+    }
+
     function getYearPool(yearKey = state.selectedYear) {
       if (yearKey === "115") return ALL_QUESTIONS.filter(q => q.track === "115");
       if (yearKey === "114") return ALL_QUESTIONS.filter(q => q.track === "114");
@@ -808,16 +854,31 @@
           ...ALL_QUESTIONS.filter(q => q.track === "112bi")
         ];
       }
+      if (yearKey === "tp_all") return ALL_QUESTIONS.filter(q => q.city === "tp");
+      if (yearKey.startsWith("ntpc") && yearKey !== "ntpc_all") return ALL_QUESTIONS.filter(q => q.track === yearKey);
+      if (yearKey === "ntpc_all") return ALL_QUESTIONS.filter(q => q.city === "ntpc");
+      if (yearKey === "both_cs") return ALL_QUESTIONS.filter(q => q.section === "cs");
       return [...ALL_QUESTIONS];
     }
 
     function getYearDisplayName(yearKey = state.selectedYear) {
-      if (yearKey === "115") return "115 學年度";
-      if (yearKey === "114") return "114 學年度";
-      if (yearKey === "112") return "112 學年度（資訊科技）";
-      if (yearKey === "112bi") return "112 學年度（資訊科技雙語）";
-      if (yearKey === "111") return "111 學年度";
-      return "111・112・114・115 歷屆全集";
+      const map = {
+        "115": "臺北市 115 學年度",
+        "114": "臺北市 114 學年度",
+        "112": "臺北市 112 學年度（資訊科技）",
+        "112bi": "臺北市 112 學年度（資訊科技雙語）",
+        "111": "臺北市 111 學年度",
+        "tp_all": "臺北市 111–115 歷屆全集",
+        "ntpc115": "新北市 115 學年度（資訊科技）",
+        "ntpc114": "新北市 114 學年度（資訊科技）",
+        "ntpc113": "新北市 113 學年度（資訊科技）",
+        "ntpc112": "新北市 112 學年度（資訊科技）",
+        "ntpc111": "新北市 111 學年度（資訊科技）",
+        "ntpc_all": "新北市 111–115 歷屆全集",
+        "both_all": "雙北 111–115 歷屆全集",
+        "both_cs": "雙北純資訊科技專業全集"
+      };
+      return map[yearKey] || "歷屆全集";
     }
 
     function selectYear(yearKey) {
@@ -831,10 +892,14 @@
       const csCnt = pool.filter(q => q.section === "cs").length;
       document.getElementById("selected-year-hint").textContent = `目前選擇：${label}（共 ${pool.length} 題）`;
       document.getElementById("card-all-title").textContent = `${label}全卷模擬（${pool.length} 題）`;
-      document.getElementById("card-all-desc").textContent = yearKey === "all"
-        ? "一次挑戰 111、112（一般＋雙語）、114、115 共 360 題不重複歷屆試題，交卷後產出分科成績與詳解。"
-        : "比照正式考試配分（滿分 100 分）與 100 分鐘倒數計時，交卷後產出完整成績單、逐題詳解並自動收錄錯題。";
+      document.getElementById("card-all-desc").textContent = pool.length === 40
+        ? "比照新北市資訊科技專業科目配分（40 題 × 2.5 分＝滿分 100 分，60 分鐘倒數），交卷後產出逐題詳解並自動收錄錯題。"
+        : (pool.length === 80
+          ? "比照臺北市正式考試配分（滿分 100 分）與 100 分鐘倒數計時，交卷後產出完整成績單、逐題詳解並自動收錄錯題。"
+          : `一次挑戰 ${label} 共 ${pool.length} 題歷屆試題，交卷後產出分科成績與逐題重點詳解。`);
       document.getElementById("card-edu-title").textContent = `教育專業科目（${eduCnt} 題）`;
+      document.getElementById("btn-mode-edu").disabled = eduCnt === 0;
+      document.getElementById("card-edu-box").style.opacity = eduCnt === 0 ? "0.55" : "1";
       document.getElementById("card-cs-title").textContent = `資訊科技專業（${csCnt} 題）`;
       document.getElementById("study-all-title").textContent = `📖 直接瀏覽 ${label}完整詳解講義（${pool.length} 題）`;
     }
@@ -1160,6 +1225,20 @@
             </svg>
           </div>`;
       }
+      if (q.customGraphic === "q_ntpc114_5_matrix") {
+        return `
+          <div class="q-visual-box" style="max-width:440px;">
+            <table class="q-table center">
+              <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+              <tr><th>A</th><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr><th>B</th><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+              <tr><th>C</th><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+              <tr><th>D</th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+              <tr><th>E</th><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+              <tr><th>F</th><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+            </table>
+          </div>`;
+      }
       return "";
     }
 
@@ -1185,7 +1264,7 @@
         if (mode === "all") {
           pool = [...base];
           label = `${yearLabel}全卷模擬（${pool.length} 題）`;
-          durationSec = pool.length > 80 ? pool.length * 75 : 100 * 60;
+          durationSec = pool.length === 40 ? 60 * 60 : (pool.length > 80 ? pool.length * 75 : 100 * 60);
         } else if (mode === "edu") {
           pool = base.filter(q => q.section === "edu");
           label = `${yearLabel}教育專業（${pool.length} 題）`;
@@ -1581,11 +1660,8 @@
 
       const qs = ALL_QUESTIONS.filter(q => {
         if (!book[q.uid]) return false;
-        if (state.wbFilter === "y115" && q.track !== "115") return false;
-        if (state.wbFilter === "y114" && q.track !== "114") return false;
-        if (state.wbFilter === "y112" && q.track !== "112") return false;
-        if (state.wbFilter === "y112bi" && q.track !== "112bi") return false;
-        if (state.wbFilter === "y111" && q.track !== "111") return false;
+        if (state.wbFilter === "city_tp" && q.city !== "tp") return false;
+        if (state.wbFilter === "city_ntpc" && q.city !== "ntpc") return false;
         if (state.wbFilter === "edu" && q.section !== "edu") return false;
         if (state.wbFilter === "cs" && q.section !== "cs") return false;
         if (kw) {
@@ -1663,7 +1739,7 @@
     });
 
     initTheme();
-    selectYear("115");
+    selectCity("tp");
     updateWrongBadges();
     renderHistory();
   </script>
