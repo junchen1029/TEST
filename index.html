@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>全台國中＆高中教師聯甄｜資訊科技 歷屆測驗詳解系統（846 題完整收錄）</title>
+  <title>全台國中＆高中教師聯甄｜資訊科技 歷屆測驗詳解系統（896 題完整收錄）</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -521,9 +521,9 @@
     <section id="view-home">
       <div class="hero">
         <h1>全台國中＆公立高中教師聯合甄選｜資訊科技科（111–115 學年度）</h1>
-        <p>完整收錄臺北市（111–115 共 360 題）、新北市（111–115 共 200 題）、桃園市（114–115 共 100 題）、中區聯盟（115 共 50 題）、高雄市（115 共 50 題）、臺南市（115 共 50 題）與教育部全國公立高中聯招（115 選擇題 36 題，含多選題），合計 846 題不重複試題與逐題重點詳解。</p>
+        <p>完整收錄臺北市（111–115 共 360 題）、新北市（111–115 共 200 題）、桃園市（114–115 共 100 題）、中區聯盟（114–115 共 100 題）、高雄市（115 共 50 題）、臺南市（115 共 50 題）與教育部全國公立高中聯招（115 選擇題 36 題，含多選題），合計 896 題不重複試題與逐題重點詳解。</p>
         <div class="hero-stats">
-          <div class="hero-pill">📚 題庫總量：846 題（北市 360 ＋ 新北 200 ＋ 其他縣市＆全國高中 286）</div>
+          <div class="hero-pill">📚 題庫總量：896 題（北市 360 ＋ 新北 200 ＋ 其他縣市＆全國高中 336）</div>
           <div class="hero-pill">🏛️ 臺北市：教育 30 分 ＋ 資訊 70 分（80 題/卷）</div>
           <div class="hero-pill">🗺️ 新北／桃／中區／高／南／全國高中：資訊科技專業（含單選＆多選）</div>
         </div>
@@ -539,8 +539,8 @@
           <div class="year-tabs" id="city-tabs">
             <button class="year-tab active" data-city="tp" onclick="selectCity('tp')">🏛️ 臺北市（360 題）</button>
             <button class="year-tab" data-city="ntpc" onclick="selectCity('ntpc')">🏙️ 新北市（200 題）</button>
-            <button class="year-tab" data-city="other115" onclick="selectCity('other115')">🗺️ 其他縣市＆全國高中（286 題）</button>
-            <button class="year-tab" data-city="both" onclick="selectCity('both')">🔥 全台全部（846 題）</button>
+            <button class="year-tab" data-city="other115" onclick="selectCity('other115')">🗺️ 其他縣市＆全國高中（336 題）</button>
+            <button class="year-tab" data-city="both" onclick="selectCity('both')">🔥 全台全部（896 題）</button>
           </div>
         </div>
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-top:10px; border-top:1px solid var(--border);">
@@ -746,6 +746,7 @@
   <script src="questions_ty_115.js"></script>
   <script src="questions_ty_114.js"></script>
   <script src="questions_central_115.js"></script>
+  <script src="questions_central_114.js"></script>
   <script src="questions_kh_115.js"></script>
   <script src="questions_tn_115.js"></script>
   <script src="questions_moe_hs_115.js"></script>
@@ -779,6 +780,7 @@
       ...attachMeta(window.TY_115_QUESTIONS, "other115", 115, "ty115", "桃園 115"),
       ...attachMeta(window.TY_114_QUESTIONS, "other115", 114, "ty114", "桃園 114"),
       ...attachMeta(window.CENTRAL_115_QUESTIONS, "other115", 115, "central115", "中區 115"),
+      ...attachMeta(window.CENTRAL_114_QUESTIONS, "other115", 114, "central114", "中區 114"),
       ...attachMeta(window.KH_115_QUESTIONS, "other115", 115, "kh115", "高雄 115"),
       ...attachMeta(window.TN_115_QUESTIONS, "other115", 115, "tn115", "臺南 115"),
       ...attachMeta(window.MOE_HS_115_QUESTIONS, "other115", 115, "moe115", "全國高中 115")
@@ -844,15 +846,16 @@
         { key: "ty115", label: "桃園 115（50 題）" },
         { key: "ty114", label: "桃園 114（50 題）" },
         { key: "central115", label: "中區聯盟 115（50 題）" },
+        { key: "central114", label: "中區聯盟 114（50 題）" },
         { key: "kh115", label: "高雄 115（50 題）" },
         { key: "tn115", label: "臺南蓮潭 115（50 題）" },
         { key: "moe115", label: "全國高中聯招 115（36 題）" },
-        { key: "other115_all", label: "其他縣市＆高中合集（286 題）" }
+        { key: "other115_all", label: "其他縣市＆高中合集（336 題）" }
       ],
       both: [
-        { key: "both_all", label: "全台歷屆全集（846 題）" },
+        { key: "both_all", label: "全台歷屆全集（896 題）" },
         { key: "all_115", label: "全台 115 學年度合集（356 題）" },
-        { key: "both_cs", label: "全台純資訊科技（686 題）" }
+        { key: "both_cs", label: "全台純資訊科技（736 題）" }
       ]
     };
 
@@ -882,7 +885,7 @@
       if (yearKey === "tp_all") return ALL_QUESTIONS.filter(q => q.city === "tp");
       if (yearKey.startsWith("ntpc") && yearKey !== "ntpc_all") return ALL_QUESTIONS.filter(q => q.track === yearKey);
       if (yearKey === "ntpc_all") return ALL_QUESTIONS.filter(q => q.city === "ntpc");
-      if (["ty115", "ty114", "central115", "kh115", "tn115", "moe115"].includes(yearKey)) return ALL_QUESTIONS.filter(q => q.track === yearKey);
+      if (["ty115", "ty114", "central115", "central114", "kh115", "tn115", "moe115"].includes(yearKey)) return ALL_QUESTIONS.filter(q => q.track === yearKey);
       if (yearKey === "other115_all") return ALL_QUESTIONS.filter(q => q.city === "other115");
       if (yearKey === "all_115") return ALL_QUESTIONS.filter(q => q.year === 115);
       if (yearKey === "both_cs") return ALL_QUESTIONS.filter(q => q.section === "cs");
@@ -906,6 +909,7 @@
         "ty115": "桃園市 115 學年度（資訊科技）",
         "ty114": "桃園市 114 學年度（資訊科技）",
         "central115": "中區縣市政府聯盟 115 學年度（資訊科技）",
+        "central114": "中區縣市政府策略聯盟 114 學年度（資訊科技）",
         "kh115": "高雄市 115 學年度（資訊科技）",
         "tn115": "臺南市蓮潭國中小 115 學年度（資訊科技）",
         "moe115": "教育部全國公立高中聯招 115 學年度（選擇題 36 題）",
