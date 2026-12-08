@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>全台國中＆高中教師聯甄｜資訊科技 歷屆測驗詳解系統（937 題完整收錄）</title>
+  <title>全台國中＆高中教師聯甄｜資訊科技 歷屆測驗詳解系統（977 題完整收錄）</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -521,9 +521,9 @@
     <section id="view-home">
       <div class="hero">
         <h1>全台國中＆公立高中教師聯合甄選｜資訊科技科（111–115 學年度）</h1>
-        <p>完整收錄臺北市（111–115 共 360 題）、新北市（111–115 共 200 題）、桃園市（114–115 共 100 題）、中區聯盟（114–115 共 100 題）、高雄市（115 共 50 題）、臺南市（115 共 50 題）與教育部全國公立高中聯招（114–115 選擇題 77 題，含多選題），合計 937 題不重複試題與逐題重點詳解。</p>
+        <p>完整收錄臺北市（111–115 共 360 題）、新北市（國中 111–115 ＋ 公立高中 113 共 240 題）、桃園市（114–115 共 100 題）、中區聯盟（114–115 共 100 題）、高雄市（115 共 50 題）、臺南市（115 共 50 題）與教育部全國公立高中聯招（114–115 選擇題 77 題，含多選題），合計 977 題不重複試題與逐題重點詳解。</p>
         <div class="hero-stats">
-          <div class="hero-pill">📚 題庫總量：937 題（北市 360 ＋ 新北 200 ＋ 其他縣市＆全國高中 377）</div>
+          <div class="hero-pill">📚 題庫總量：977 題（北市 360 ＋ 新北 240 ＋ 其他縣市＆全國高中 377）</div>
           <div class="hero-pill">🏛️ 臺北市：教育 30 分 ＋ 資訊 70 分（80 題/卷）</div>
           <div class="hero-pill">🗺️ 新北／桃／中區／高／南／全國高中：資訊科技專業（含單選＆多選）</div>
         </div>
@@ -538,9 +538,9 @@
           </div>
           <div class="year-tabs" id="city-tabs">
             <button class="year-tab active" data-city="tp" onclick="selectCity('tp')">🏛️ 臺北市（360 題）</button>
-            <button class="year-tab" data-city="ntpc" onclick="selectCity('ntpc')">🏙️ 新北市（200 題）</button>
+            <button class="year-tab" data-city="ntpc" onclick="selectCity('ntpc')">🏙️ 新北市（240 題）</button>
             <button class="year-tab" data-city="other115" onclick="selectCity('other115')">🗺️ 其他縣市＆全國高中（377 題）</button>
-            <button class="year-tab" data-city="both" onclick="selectCity('both')">🔥 全台全部（937 題）</button>
+            <button class="year-tab" data-city="both" onclick="selectCity('both')">🔥 全台全部（977 題）</button>
           </div>
         </div>
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-top:10px; border-top:1px solid var(--border);">
@@ -743,6 +743,7 @@
   <script src="questions_ntpc_113.js"></script>
   <script src="questions_ntpc_112.js"></script>
   <script src="questions_ntpc_111.js"></script>
+  <script src="questions_ntpc_hs_113.js"></script>
   <script src="questions_ty_115.js"></script>
   <script src="questions_ty_114.js"></script>
   <script src="questions_central_115.js"></script>
@@ -778,6 +779,7 @@
       ...attachMeta(window.NTPC_113_QUESTIONS, "ntpc", 113, "ntpc113", "新北 113"),
       ...attachMeta(window.NTPC_112_QUESTIONS, "ntpc", 112, "ntpc112", "新北 112"),
       ...attachMeta(window.NTPC_111_QUESTIONS, "ntpc", 111, "ntpc111", "新北 111"),
+      ...attachMeta(window.NTPC_HS_113_QUESTIONS, "ntpc", 113, "ntpc_hs113", "新北高中 113"),
       ...attachMeta(window.TY_115_QUESTIONS, "other115", 115, "ty115", "桃園 115"),
       ...attachMeta(window.TY_114_QUESTIONS, "other115", 114, "ty114", "桃園 114"),
       ...attachMeta(window.CENTRAL_115_QUESTIONS, "other115", 115, "central115", "中區 115"),
@@ -842,7 +844,8 @@
         { key: "ntpc113", label: "新北 113（40 題）" },
         { key: "ntpc112", label: "新北 112（40 題）" },
         { key: "ntpc111", label: "新北 111（40 題）" },
-        { key: "ntpc_all", label: "新北 111–115 全集（200 題）" }
+        { key: "ntpc_hs113", label: "新北公立高中 113（40 題）" },
+        { key: "ntpc_all", label: "新北全集（240 題）" }
       ],
       other115: [
         { key: "ty115", label: "桃園 115（50 題）" },
@@ -856,9 +859,9 @@
         { key: "other115_all", label: "其他縣市＆高中合集（377 題）" }
       ],
       both: [
-        { key: "both_all", label: "全台歷屆全集（937 題）" },
+        { key: "both_all", label: "全台歷屆全集（977 題）" },
         { key: "all_115", label: "全台 115 學年度合集（356 題）" },
-        { key: "both_cs", label: "全台純資訊科技（777 題）" }
+        { key: "both_cs", label: "全台純資訊科技（817 題）" }
       ]
     };
 
@@ -908,7 +911,8 @@
         "ntpc113": "新北市 113 學年度（資訊科技）",
         "ntpc112": "新北市 112 學年度（資訊科技）",
         "ntpc111": "新北市 111 學年度（資訊科技）",
-        "ntpc_all": "新北市 111–115 歷屆全集",
+        "ntpc_hs113": "新北市公立高中 113 學年度（資訊科技）",
+        "ntpc_all": "新北市國中＆公立高中全集",
         "ty115": "桃園市 115 學年度（資訊科技）",
         "ty114": "桃園市 114 學年度（資訊科技）",
         "central115": "中區縣市政府聯盟 115 學年度（資訊科技）",
@@ -1419,6 +1423,52 @@
               <tr><td>A - D</td><td>7</td><td>C - E</td><td>8</td></tr>
               <tr><td>B - C</td><td>9</td><td>D - E</td><td>6</td></tr>
               <tr><td>B - D</td><td>8</td><td><strong>C - D（必選）</strong></td><td><strong>15</strong></td></tr>
+            </table>
+          </div>`;
+      }
+      if (q.customGraphic === "ntpc_hs113_q22") {
+        return `
+          <div class="q-visual-box" style="max-width:420px;">
+            <table class="q-table center">
+              <tr><th>字母</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+              <tr><th>頻率</th><td>17</td><td>12</td><td>12</td><td>27</td><td>32</td></tr>
+            </table>
+          </div>`;
+      }
+      if (q.customGraphic === "ntpc_hs113_q33") {
+        return `
+          <div class="q-visual-box" style="text-align:center;">
+            <svg viewBox="0 0 440 90" style="max-width:420px; width:100%; height:auto;">
+              <g font-family="Noto Sans TC, sans-serif" font-weight="700" text-anchor="middle" stroke="currentColor" fill="none">
+                <text x="55" y="18" font-size="13" fill="currentColor" stroke="none">(A)</text>
+                <circle cx="55" cy="54" r="24" stroke-width="2.4"/>
+                <circle cx="55" cy="44" r="5" fill="currentColor" stroke="none"/>
+                <path d="M46,66 L46,53 Q55,49 64,53 L64,66" stroke-width="2.4"/>
+                <text x="165" y="18" font-size="13" fill="currentColor" stroke="none">(B)</text>
+                <circle cx="165" cy="54" r="24" stroke-width="2.4"/>
+                <text x="165" y="63" font-size="26" fill="currentColor" stroke="none">$</text>
+                <line x1="148" y1="38" x2="182" y2="70" stroke-width="2.8"/>
+                <text x="275" y="18" font-size="13" fill="currentColor" stroke="none">(C)</text>
+                <circle cx="275" cy="54" r="24" stroke-width="2.4"/>
+                <line x1="262" y1="49" x2="288" y2="49" stroke-width="3.2"/>
+                <line x1="262" y1="59" x2="288" y2="59" stroke-width="3.2"/>
+                <text x="385" y="18" font-size="13" fill="currentColor" stroke="none">(D)</text>
+                <circle cx="385" cy="54" r="24" stroke-width="2.4"/>
+                <path d="M394,45 A12,12 0 1,1 375,47" stroke-width="2.6"/>
+                <polygon points="373,41 373,51 382,47" fill="currentColor" stroke="none"/>
+              </g>
+            </svg>
+          </div>`;
+      }
+      if (q.customGraphic === "ntpc_hs113_q40") {
+        return `
+          <div class="q-visual-box" style="max-width:480px;">
+            <table class="q-table center">
+              <tr><th>指令</th><th>運算碼 (d₁)</th><th>d₂</th><th>d₃</th><th>d₄</th><th>動作</th></tr>
+              <tr><td>HALT</td><td>0</td><td colspan="3">—</td><td>停止程式的執行</td></tr>
+              <tr><td>LOAD</td><td>1</td><td>R_D</td><td colspan="2">M_S</td><td>R_D ← M_S</td></tr>
+              <tr><td>STORE</td><td>2</td><td colspan="2">M_D</td><td>R_S</td><td>M_D ← R_S</td></tr>
+              <tr><td>ADDI</td><td>3</td><td>R_D</td><td>R_S1</td><td>R_S2</td><td>R_D ← R_S1 + R_S2</td></tr>
             </table>
           </div>`;
       }
