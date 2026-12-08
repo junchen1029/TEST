@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>全台國中正式教師聯甄｜資訊科技 歷屆測驗詳解系統（760 題完整收錄）</title>
+  <title>全台國中＆高中教師聯甄｜資訊科技 歷屆測驗詳解系統（846 題完整收錄）</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -520,12 +520,12 @@
     <!-- HOME VIEW -->
     <section id="view-home">
       <div class="hero">
-        <h1>全台國民中學正式教師聯合甄選｜資訊科技科（111–115 學年度）</h1>
-        <p>完整收錄臺北市（111–115 共 360 題）、新北市（111–115 共 200 題）與 115 桃園市、中區聯盟、高雄市、臺南市（共 200 題），合計 760 題不重複歷屆試題與逐題重點詳解，支援縣市試卷切換、模擬考計時、即時詳解與跨年度錯題本。</p>
+        <h1>全台國中＆公立高中教師聯合甄選｜資訊科技科（111–115 學年度）</h1>
+        <p>完整收錄臺北市（111–115 共 360 題）、新北市（111–115 共 200 題）、桃園市（114–115 共 100 題）、中區聯盟（115 共 50 題）、高雄市（115 共 50 題）、臺南市（115 共 50 題）與教育部全國公立高中聯招（115 選擇題 36 題，含多選題），合計 846 題不重複試題與逐題重點詳解。</p>
         <div class="hero-stats">
-          <div class="hero-pill">📚 題庫總量：760 題（臺北市 360 ＋ 新北市 200 ＋ 其他縣市 115 200）</div>
+          <div class="hero-pill">📚 題庫總量：846 題（北市 360 ＋ 新北 200 ＋ 其他縣市＆全國高中 286）</div>
           <div class="hero-pill">🏛️ 臺北市：教育 30 分 ＋ 資訊 70 分（80 題/卷）</div>
-          <div class="hero-pill">🗺️ 新北／桃／中區／高／南：純資訊科技專業 100 分（40–50 題/卷）</div>
+          <div class="hero-pill">🗺️ 新北／桃／中區／高／南／全國高中：資訊科技專業（含單選＆多選）</div>
         </div>
       </div>
 
@@ -539,8 +539,8 @@
           <div class="year-tabs" id="city-tabs">
             <button class="year-tab active" data-city="tp" onclick="selectCity('tp')">🏛️ 臺北市（360 題）</button>
             <button class="year-tab" data-city="ntpc" onclick="selectCity('ntpc')">🏙️ 新北市（200 題）</button>
-            <button class="year-tab" data-city="other115" onclick="selectCity('other115')">🗺️ 其他縣市 115（200 題）</button>
-            <button class="year-tab" data-city="both" onclick="selectCity('both')">🔥 全台全部（760 題）</button>
+            <button class="year-tab" data-city="other115" onclick="selectCity('other115')">🗺️ 其他縣市＆全國高中（286 題）</button>
+            <button class="year-tab" data-city="both" onclick="selectCity('both')">🔥 全台全部（846 題）</button>
           </div>
         </div>
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-top:10px; border-top:1px solid var(--border);">
@@ -717,7 +717,7 @@
             <button class="btn btn-primary btn-sm" data-wb="all" onclick="setWbFilter('all')">全部錯題</button>
             <button class="btn btn-outline btn-sm" data-wb="city_tp" onclick="setWbFilter('city_tp')">🏛️ 臺北市</button>
             <button class="btn btn-outline btn-sm" data-wb="city_ntpc" onclick="setWbFilter('city_ntpc')">🏙️ 新北市</button>
-            <button class="btn btn-outline btn-sm" data-wb="city_other115" onclick="setWbFilter('city_other115')">🗺️ 其他縣市 115</button>
+            <button class="btn btn-outline btn-sm" data-wb="city_other115" onclick="setWbFilter('city_other115')">🗺️ 其他縣市＆高中</button>
             <button class="btn btn-outline btn-sm" data-wb="edu" onclick="setWbFilter('edu')">教育專業</button>
             <button class="btn btn-outline btn-sm" data-wb="cs" onclick="setWbFilter('cs')">資訊科技</button>
           </div>
@@ -744,9 +744,11 @@
   <script src="questions_ntpc_112.js"></script>
   <script src="questions_ntpc_111.js"></script>
   <script src="questions_ty_115.js"></script>
+  <script src="questions_ty_114.js"></script>
   <script src="questions_central_115.js"></script>
   <script src="questions_kh_115.js"></script>
   <script src="questions_tn_115.js"></script>
+  <script src="questions_moe_hs_115.js"></script>
   <script>
     function attachMeta(arr, city, year, track, tagLabel) {
       return (arr || []).map(q => ({
@@ -775,9 +777,11 @@
       ...attachMeta(window.NTPC_112_QUESTIONS, "ntpc", 112, "ntpc112", "新北 112"),
       ...attachMeta(window.NTPC_111_QUESTIONS, "ntpc", 111, "ntpc111", "新北 111"),
       ...attachMeta(window.TY_115_QUESTIONS, "other115", 115, "ty115", "桃園 115"),
+      ...attachMeta(window.TY_114_QUESTIONS, "other115", 114, "ty114", "桃園 114"),
       ...attachMeta(window.CENTRAL_115_QUESTIONS, "other115", 115, "central115", "中區 115"),
       ...attachMeta(window.KH_115_QUESTIONS, "other115", 115, "kh115", "高雄 115"),
-      ...attachMeta(window.TN_115_QUESTIONS, "other115", 115, "tn115", "臺南 115")
+      ...attachMeta(window.TN_115_QUESTIONS, "other115", 115, "tn115", "臺南 115"),
+      ...attachMeta(window.MOE_HS_115_QUESTIONS, "other115", 115, "moe115", "全國高中 115")
     ];
 
     const STORAGE_WRONG = "tp_it_wrong_book_v2";
@@ -806,7 +810,8 @@
       instantMode: false,
       questions: [],
       currentIndex: 0,
-      answers: {},       // { [uid]: "A"|"B"|"C"|"D" }
+      answers: {},       // { [uid]: "A"|"B"|"C"|"D" or sorted multi-select e.g. "BD" }
+      instantConfirmed: {}, // { [uid]: true } for multi-select instant confirmation
       flags: {},         // { [uid]: true }
       submitted: false,
       studyOnly: false,
@@ -837,15 +842,17 @@
       ],
       other115: [
         { key: "ty115", label: "桃園 115（50 題）" },
+        { key: "ty114", label: "桃園 114（50 題）" },
         { key: "central115", label: "中區聯盟 115（50 題）" },
         { key: "kh115", label: "高雄 115（50 題）" },
         { key: "tn115", label: "臺南蓮潭 115（50 題）" },
-        { key: "other115_all", label: "其他縣市 115 全集（200 題）" }
+        { key: "moe115", label: "全國高中聯招 115（36 題）" },
+        { key: "other115_all", label: "其他縣市＆高中合集（286 題）" }
       ],
       both: [
-        { key: "both_all", label: "全台歷屆全集（760 題）" },
-        { key: "all_115", label: "全台 115 學年度合集（320 題）" },
-        { key: "both_cs", label: "全台純資訊科技（600 題）" }
+        { key: "both_all", label: "全台歷屆全集（846 題）" },
+        { key: "all_115", label: "全台 115 學年度合集（356 題）" },
+        { key: "both_cs", label: "全台純資訊科技（686 題）" }
       ]
     };
 
@@ -875,7 +882,7 @@
       if (yearKey === "tp_all") return ALL_QUESTIONS.filter(q => q.city === "tp");
       if (yearKey.startsWith("ntpc") && yearKey !== "ntpc_all") return ALL_QUESTIONS.filter(q => q.track === yearKey);
       if (yearKey === "ntpc_all") return ALL_QUESTIONS.filter(q => q.city === "ntpc");
-      if (["ty115", "central115", "kh115", "tn115"].includes(yearKey)) return ALL_QUESTIONS.filter(q => q.track === yearKey);
+      if (["ty115", "ty114", "central115", "kh115", "tn115", "moe115"].includes(yearKey)) return ALL_QUESTIONS.filter(q => q.track === yearKey);
       if (yearKey === "other115_all") return ALL_QUESTIONS.filter(q => q.city === "other115");
       if (yearKey === "all_115") return ALL_QUESTIONS.filter(q => q.year === 115);
       if (yearKey === "both_cs") return ALL_QUESTIONS.filter(q => q.section === "cs");
@@ -897,11 +904,13 @@
         "ntpc111": "新北市 111 學年度（資訊科技）",
         "ntpc_all": "新北市 111–115 歷屆全集",
         "ty115": "桃園市 115 學年度（資訊科技）",
+        "ty114": "桃園市 114 學年度（資訊科技）",
         "central115": "中區縣市政府聯盟 115 學年度（資訊科技）",
         "kh115": "高雄市 115 學年度（資訊科技）",
         "tn115": "臺南市蓮潭國中小 115 學年度（資訊科技）",
-        "other115_all": "其他縣市 115 學年度合集",
-        "all_115": "全台 115 學年度（北/新北/桃/中區/高/南）",
+        "moe115": "教育部全國公立高中聯招 115 學年度（選擇題 36 題）",
+        "other115_all": "其他縣市＆全國高中合集",
+        "all_115": "全台 115 學年度（含全國高中聯招）",
         "both_all": "全台 111–115 歷屆全集",
         "both_cs": "全台純資訊科技專業全集"
       };
@@ -1393,6 +1402,18 @@
             </svg>
           </div>`;
       }
+      if (q.customGraphic === "moe115_q31") {
+        return `
+          <div class="q-visual-box" style="max-width:440px;">
+            <table class="q-table center">
+              <tr><th>節點連接</th><th>成本（百萬元）</th><th>節點連接</th><th>成本（百萬元）</th></tr>
+              <tr><td>A - C</td><td>5</td><td>B - E</td><td>10</td></tr>
+              <tr><td>A - D</td><td>7</td><td>C - E</td><td>8</td></tr>
+              <tr><td>B - C</td><td>9</td><td>D - E</td><td>6</td></tr>
+              <tr><td>B - D</td><td>8</td><td><strong>C - D（必選）</strong></td><td><strong>15</strong></td></tr>
+            </table>
+          </div>`;
+      }
       return "";
     }
 
@@ -1442,6 +1463,7 @@
       state.questions = pool;
       state.currentIndex = 0;
       state.answers = {};
+      state.instantConfirmed = {};
       state.flags = {};
       state.submitted = false;
       state.studyOnly = false;
@@ -1499,18 +1521,24 @@
       el.classList.toggle("low", state.remainingSeconds <= 300);
     }
 
+    function isCorrectAnswer(q, userAns) {
+      if (!userAns) return false;
+      if (q.isBonus) return true;
+      return userAns === q.answer;
+    }
+
     /* Render Question */
     function renderQuestion() {
       const q = state.questions[state.currentIndex];
       if (!q) return;
 
-      const answeredCount = Object.keys(state.answers).length;
+      const answeredCount = Object.keys(state.answers).filter(k => !!state.answers[k]).length;
       document.getElementById("quiz-progress-text").textContent = `已作答 ${answeredCount} / ${state.questions.length}`;
       document.getElementById("q-year-pill").textContent = q.yearLabel;
       document.getElementById("q-index-pill").textContent = `第 ${state.currentIndex + 1} / ${state.questions.length} 題（原卷第 ${q.id} 題）`;
 
       const secPill = document.getElementById("q-section-pill");
-      secPill.textContent = q.sectionName;
+      secPill.textContent = q.multiSelect ? `${q.sectionName}｜多選` : q.sectionName;
       secPill.className = `pill ${q.section}`;
 
       document.getElementById("q-topic-pill").textContent = q.topic;
@@ -1520,28 +1548,32 @@
       document.getElementById("btn-flag").textContent = state.flags[q.uid] ? "🟠 已標記待確認" : "🚩 標記待確認";
       document.getElementById("q-extra").innerHTML = renderCustomExtra(q);
 
-      const userAns = state.answers[q.uid];
-      const showInstant = state.instantMode && !!userAns;
+      const userAns = state.answers[q.uid] || "";
+      const showInstant = state.instantMode && (q.multiSelect ? !!state.instantConfirmed[q.uid] : !!userAns);
       document.getElementById("q-options").innerHTML = ["A", "B", "C", "D"].map(letter => {
         let cls = "option-btn";
+        const isPicked = userAns.includes(letter);
+        const isAns = q.isBonus ? isPicked : q.answer.includes(letter);
         if (showInstant) {
-          if (letter === q.answer) cls += " correct";
-          else if (letter === userAns && userAns !== q.answer) cls += " wrong";
-        } else if (userAns === letter) cls += " selected";
+          if (isAns) cls += " correct";
+          else if (isPicked && !isAns) cls += " wrong";
+        } else if (isPicked) cls += " selected";
         return `
           <button class="${cls}" onclick="selectOption('${letter}')">
             <span class="opt-letter">${letter}</span>
             <span>${esc(q.options[letter])}</span>
           </button>`;
-      }).join("");
+      }).join("") + (q.multiSelect && state.instantMode && !showInstant
+        ? `<div style="margin-top:10px;"><button class="btn btn-primary btn-sm" onclick="confirmMultiInstant()" ${!userAns ? "disabled" : ""}>✓ 確認多選答案（已選：${userAns || "無"}）</button></div>`
+        : "");
 
       const expEl = document.getElementById("q-instant-explain");
       if (showInstant) {
-        const ok = userAns === q.answer;
+        const ok = isCorrectAnswer(q, userAns);
         expEl.className = `explain-box ${ok ? "is-correct" : "is-wrong"}`;
         expEl.innerHTML = `
           <div class="explain-head">
-            <span>${ok ? "✅ 答對了！" : `❌ 答錯了！正確答案為 (${q.answer})`}</span>
+            <span>${q.isBonus ? "✅ 本題為官方送分題（一律給分）" : (ok ? "✅ 答對了！" : `❌ 答錯了！正確答案為 (${q.answer})`)}</span>
             <span style="font-size:12.5px; opacity:0.85;">${ok ? "" : "已自動加入錯題本"}</span>
           </div>
           <div>${esc(q.explanation)}</div>
@@ -1566,9 +1598,26 @@
     function selectOption(letter) {
       const q = state.questions[state.currentIndex];
       if (!q) return;
+      if (q.multiSelect) {
+        if (state.instantMode && state.instantConfirmed[q.uid]) return;
+        const cur = new Set((state.answers[q.uid] || "").split("").filter(Boolean));
+        if (cur.has(letter)) cur.delete(letter); else cur.add(letter);
+        const nextVal = [...cur].sort().join("");
+        if (nextVal) state.answers[q.uid] = nextVal; else delete state.answers[q.uid];
+        renderQuestion();
+        return;
+      }
       if (state.instantMode && state.answers[q.uid]) return;
       state.answers[q.uid] = letter;
-      if (state.instantMode && letter !== q.answer) recordWrong(q.uid, letter);
+      if (state.instantMode && !isCorrectAnswer(q, letter)) recordWrong(q.uid, letter);
+      renderQuestion();
+    }
+
+    function confirmMultiInstant() {
+      const q = state.questions[state.currentIndex];
+      if (!q || !state.answers[q.uid]) return;
+      state.instantConfirmed[q.uid] = true;
+      if (!isCorrectAnswer(q, state.answers[q.uid])) recordWrong(q.uid, state.answers[q.uid]);
       renderQuestion();
     }
 
@@ -1599,7 +1648,8 @@
         const ans = state.answers[q.uid];
         let cls = "nav-cell";
         if (idx === state.currentIndex) cls += " current";
-        if (state.instantMode && ans) cls += ans === q.answer ? " correct" : " wrong";
+        const instantDone = state.instantMode && (q.multiSelect ? !!state.instantConfirmed[q.uid] : !!ans);
+        if (instantDone) cls += isCorrectAnswer(q, ans) ? " correct" : " wrong";
         else if (ans) cls += " answered";
         if (state.flags[q.uid]) cls += " flagged";
         const label = multiTrack ? `${q.track === "112bi" ? "雙" : String(q.year).slice(-2)}-${q.id}` : q.id;
@@ -1621,11 +1671,11 @@
       state.questions.forEach(q => {
         maxScore += q.points;
         const userAns = state.answers[q.uid];
-        if (userAns === q.answer) {
+        if (isCorrectAnswer(q, userAns)) {
           correctCount++;
           totalScore += q.points;
         } else {
-          if (!state.instantMode || !userAns) recordWrong(q.uid, userAns || "未答");
+          if (!state.instantMode || !userAns || (q.multiSelect && !state.instantConfirmed[q.uid])) recordWrong(q.uid, userAns || "未答");
         }
       });
 
@@ -1677,7 +1727,7 @@
           if (q.section === "edu") eduMax += q.points; else csMax += q.points;
           const ans = state.answers[q.uid];
           if (!ans) unanswered++;
-          else if (ans === q.answer) {
+          else if (isCorrectAnswer(q, ans)) {
             correct++; total += q.points;
             if (q.section === "edu") edu += q.points; else cs += q.points;
           } else wrong++;
@@ -1719,7 +1769,7 @@
 
       const filtered = state.questions.filter(q => {
         const ans = state.answers[q.uid];
-        const isCorrect = ans === q.answer;
+        const isCorrect = isCorrectAnswer(q, ans);
         const isUnanswered = !ans;
         if (!state.studyOnly) {
           if (state.reportFilter === "wrong" && isCorrect) return false;
@@ -1744,21 +1794,22 @@
     }
 
     function renderReviewCard(q, userAns, inWrongBook, isStudyOnly, wrongMeta = null) {
-      const isCorrect = !isStudyOnly && userAns === q.answer;
+      const isCorrect = !isStudyOnly && isCorrectAnswer(q, userAns);
       const isUnanswered = !isStudyOnly && !userAns;
       const borderCls = isStudyOnly ? "" : (isCorrect ? "border-correct" : (isUnanswered ? "border-unanswered" : "border-wrong"));
       const extraHtml = renderCustomExtra(q);
 
       const optionsHtml = ["A", "B", "C", "D"].map(letter => {
-        const isAns = letter === q.answer;
-        const isUserWrong = !isStudyOnly && userAns === letter && !isAns;
+        const isAns = !q.isBonus && q.answer.includes(letter);
+        const isUserPicked = !isStudyOnly && !!userAns && userAns.includes(letter);
+        const isUserWrong = isUserPicked && !isAns && !q.isBonus;
         let bg = "transparent", color = "var(--text)", fw = "400";
         if (isAns) { bg = "var(--success-soft)"; color = "var(--success)"; fw = "700"; }
         else if (isUserWrong) { bg = "var(--danger-soft)"; color = "var(--danger)"; fw = "700"; }
         return `
           <div style="padding:7px 11px; border-radius:8px; background:${bg}; color:${color}; font-weight:${fw}; margin-bottom:4px; font-size:14.5px;">
             (${letter}) ${esc(q.options[letter])}
-            ${isAns ? " ✅" : ""}${isUserWrong ? " ❌（你的作答）" : ""}
+            ${isAns ? " ✅" : ""}${isUserWrong ? " ❌（你的作答）" : (isUserPicked && q.isBonus ? " ✅（送分題）" : "")}
           </div>`;
       }).join("");
 
@@ -1783,7 +1834,7 @@
 
           <div class="ans-compare">
             ${!isStudyOnly ? `<span class="ans-chip ${isCorrect ? "ok" : "bad"}">你的作答：${userAns ? `(${userAns})` : "未作答"}</span>` : ""}
-            <span class="ans-chip ok">正確答案：(${q.answer})</span>
+            <span class="ans-chip ok">${q.isBonus ? "正確答案：官方送分（一律給分）" : `正確答案：(${q.answer})`}</span>
           </div>
 
           <div class="explain-box ${isStudyOnly ? "" : (isCorrect ? "is-correct" : "is-wrong")}" style="margin-top:8px;">
