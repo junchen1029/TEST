@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>雙北國中正式教師聯甄｜資訊科技 歷屆測驗詳解系統（臺北市＋新北市 560 題）</title>
+  <title>全台國中正式教師聯甄｜資訊科技 歷屆測驗詳解系統（760 題完整收錄）</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -501,7 +501,7 @@
   <header>
     <div class="header-inner">
       <div class="brand" onclick="switchView('home')">
-        <span class="brand-badge">雙北國中教甄</span>
+        <span class="brand-badge">全台國中教甄</span>
         <span class="brand-title">資訊科技 歷屆測驗詳解系統</span>
       </div>
       <div class="nav-actions">
@@ -520,12 +520,12 @@
     <!-- HOME VIEW -->
     <section id="view-home">
       <div class="hero">
-        <h1>臺北市＆新北市市立國民中學教師聯合甄選｜資訊科技科（111–115 學年度）</h1>
-        <p>完整收錄臺北市（111、112 一般＋雙語、114、115 共 360 題）與新北市（111–115 共 200 題），合計 560 題不重複歷屆試題與逐題重點詳解，支援雙北縣市切換、模擬考計時、即時詳解與跨年度錯題本。</p>
+        <h1>全台國民中學正式教師聯合甄選｜資訊科技科（111–115 學年度）</h1>
+        <p>完整收錄臺北市（111–115 共 360 題）、新北市（111–115 共 200 題）與 115 桃園市、中區聯盟、高雄市、臺南市（共 200 題），合計 760 題不重複歷屆試題與逐題重點詳解，支援縣市試卷切換、模擬考計時、即時詳解與跨年度錯題本。</p>
         <div class="hero-stats">
-          <div class="hero-pill">📚 題庫總量：560 題（臺北市 360 題 ＋ 新北市 200 題）</div>
-          <div class="hero-pill">🏛️ 臺北市：教育專業 30 分 ＋ 資訊科技 70 分（80 題/卷）</div>
-          <div class="hero-pill">🏙️ 新北市：資訊科技專業科目 100 分（40 題/卷，每題 2.5 分）</div>
+          <div class="hero-pill">📚 題庫總量：760 題（臺北市 360 ＋ 新北市 200 ＋ 其他縣市 115 200）</div>
+          <div class="hero-pill">🏛️ 臺北市：教育 30 分 ＋ 資訊 70 分（80 題/卷）</div>
+          <div class="hero-pill">🗺️ 新北／桃／中區／高／南：純資訊科技專業 100 分（40–50 題/卷）</div>
         </div>
       </div>
 
@@ -539,7 +539,8 @@
           <div class="year-tabs" id="city-tabs">
             <button class="year-tab active" data-city="tp" onclick="selectCity('tp')">🏛️ 臺北市（360 題）</button>
             <button class="year-tab" data-city="ntpc" onclick="selectCity('ntpc')">🏙️ 新北市（200 題）</button>
-            <button class="year-tab" data-city="both" onclick="selectCity('both')">🔥 雙北全部（560 題）</button>
+            <button class="year-tab" data-city="other115" onclick="selectCity('other115')">🗺️ 其他縣市 115（200 題）</button>
+            <button class="year-tab" data-city="both" onclick="selectCity('both')">🔥 全台全部（760 題）</button>
           </div>
         </div>
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-top:10px; border-top:1px solid var(--border);">
@@ -716,6 +717,7 @@
             <button class="btn btn-primary btn-sm" data-wb="all" onclick="setWbFilter('all')">全部錯題</button>
             <button class="btn btn-outline btn-sm" data-wb="city_tp" onclick="setWbFilter('city_tp')">🏛️ 臺北市</button>
             <button class="btn btn-outline btn-sm" data-wb="city_ntpc" onclick="setWbFilter('city_ntpc')">🏙️ 新北市</button>
+            <button class="btn btn-outline btn-sm" data-wb="city_other115" onclick="setWbFilter('city_other115')">🗺️ 其他縣市 115</button>
             <button class="btn btn-outline btn-sm" data-wb="edu" onclick="setWbFilter('edu')">教育專業</button>
             <button class="btn btn-outline btn-sm" data-wb="cs" onclick="setWbFilter('cs')">資訊科技</button>
           </div>
@@ -741,6 +743,10 @@
   <script src="questions_ntpc_113.js"></script>
   <script src="questions_ntpc_112.js"></script>
   <script src="questions_ntpc_111.js"></script>
+  <script src="questions_ty_115.js"></script>
+  <script src="questions_central_115.js"></script>
+  <script src="questions_kh_115.js"></script>
+  <script src="questions_tn_115.js"></script>
   <script>
     function attachMeta(arr, city, year, track, tagLabel) {
       return (arr || []).map(q => ({
@@ -767,7 +773,11 @@
       ...attachMeta(window.NTPC_114_QUESTIONS, "ntpc", 114, "ntpc114", "新北 114"),
       ...attachMeta(window.NTPC_113_QUESTIONS, "ntpc", 113, "ntpc113", "新北 113"),
       ...attachMeta(window.NTPC_112_QUESTIONS, "ntpc", 112, "ntpc112", "新北 112"),
-      ...attachMeta(window.NTPC_111_QUESTIONS, "ntpc", 111, "ntpc111", "新北 111")
+      ...attachMeta(window.NTPC_111_QUESTIONS, "ntpc", 111, "ntpc111", "新北 111"),
+      ...attachMeta(window.TY_115_QUESTIONS, "other115", 115, "ty115", "桃園 115"),
+      ...attachMeta(window.CENTRAL_115_QUESTIONS, "other115", 115, "central115", "中區 115"),
+      ...attachMeta(window.KH_115_QUESTIONS, "other115", 115, "kh115", "高雄 115"),
+      ...attachMeta(window.TN_115_QUESTIONS, "other115", 115, "tn115", "臺南 115")
     ];
 
     const STORAGE_WRONG = "tp_it_wrong_book_v2";
@@ -825,9 +835,17 @@
         { key: "ntpc111", label: "新北 111（40 題）" },
         { key: "ntpc_all", label: "新北 111–115 全集（200 題）" }
       ],
+      other115: [
+        { key: "ty115", label: "桃園 115（50 題）" },
+        { key: "central115", label: "中區聯盟 115（50 題）" },
+        { key: "kh115", label: "高雄 115（50 題）" },
+        { key: "tn115", label: "臺南蓮潭 115（50 題）" },
+        { key: "other115_all", label: "其他縣市 115 全集（200 題）" }
+      ],
       both: [
-        { key: "both_all", label: "雙北 111–115 全集（560 題）" },
-        { key: "both_cs", label: "雙北純資訊科技（400 題）" }
+        { key: "both_all", label: "全台歷屆全集（760 題）" },
+        { key: "all_115", label: "全台 115 學年度合集（320 題）" },
+        { key: "both_cs", label: "全台純資訊科技（600 題）" }
       ]
     };
 
@@ -857,6 +875,9 @@
       if (yearKey === "tp_all") return ALL_QUESTIONS.filter(q => q.city === "tp");
       if (yearKey.startsWith("ntpc") && yearKey !== "ntpc_all") return ALL_QUESTIONS.filter(q => q.track === yearKey);
       if (yearKey === "ntpc_all") return ALL_QUESTIONS.filter(q => q.city === "ntpc");
+      if (["ty115", "central115", "kh115", "tn115"].includes(yearKey)) return ALL_QUESTIONS.filter(q => q.track === yearKey);
+      if (yearKey === "other115_all") return ALL_QUESTIONS.filter(q => q.city === "other115");
+      if (yearKey === "all_115") return ALL_QUESTIONS.filter(q => q.year === 115);
       if (yearKey === "both_cs") return ALL_QUESTIONS.filter(q => q.section === "cs");
       return [...ALL_QUESTIONS];
     }
@@ -875,8 +896,14 @@
         "ntpc112": "新北市 112 學年度（資訊科技）",
         "ntpc111": "新北市 111 學年度（資訊科技）",
         "ntpc_all": "新北市 111–115 歷屆全集",
-        "both_all": "雙北 111–115 歷屆全集",
-        "both_cs": "雙北純資訊科技專業全集"
+        "ty115": "桃園市 115 學年度（資訊科技）",
+        "central115": "中區縣市政府聯盟 115 學年度（資訊科技）",
+        "kh115": "高雄市 115 學年度（資訊科技）",
+        "tn115": "臺南市蓮潭國中小 115 學年度（資訊科技）",
+        "other115_all": "其他縣市 115 學年度合集",
+        "all_115": "全台 115 學年度（北/新北/桃/中區/高/南）",
+        "both_all": "全台 111–115 歷屆全集",
+        "both_cs": "全台純資訊科技專業全集"
       };
       return map[yearKey] || "歷屆全集";
     }
@@ -894,9 +921,11 @@
       document.getElementById("card-all-title").textContent = `${label}全卷模擬（${pool.length} 題）`;
       document.getElementById("card-all-desc").textContent = pool.length === 40
         ? "比照新北市資訊科技專業科目配分（40 題 × 2.5 分＝滿分 100 分，60 分鐘倒數），交卷後產出逐題詳解並自動收錄錯題。"
-        : (pool.length === 80
-          ? "比照臺北市正式考試配分（滿分 100 分）與 100 分鐘倒數計時，交卷後產出完整成績單、逐題詳解並自動收錄錯題。"
-          : `一次挑戰 ${label} 共 ${pool.length} 題歷屆試題，交卷後產出分科成績與逐題重點詳解。`);
+        : (pool.length === 50
+          ? "比照該縣市資訊科技專業科目配分（50 題 × 2 分＝滿分 100 分，75 分鐘倒數），交卷後產出逐題詳解並自動收錄錯題。"
+          : (pool.length === 80
+            ? "比照臺北市正式考試配分（滿分 100 分）與 100 分鐘倒數計時，交卷後產出完整成績單、逐題詳解並自動收錄錯題。"
+            : `一次挑戰 ${label} 共 ${pool.length} 題歷屆試題，交卷後產出分科成績與逐題重點詳解。`));
       document.getElementById("card-edu-title").textContent = `教育專業科目（${eduCnt} 題）`;
       document.getElementById("btn-mode-edu").disabled = eduCnt === 0;
       document.getElementById("card-edu-box").style.opacity = eduCnt === 0 ? "0.55" : "1";
@@ -1239,6 +1268,131 @@
             </table>
           </div>`;
       }
+      if (q.customGraphic === "kh115_q40") {
+        return `
+          <div class="q-visual-box" style="text-align:center;">
+            <svg viewBox="0 0 380 230" style="max-width:360px; width:100%; height:auto;">
+              <g stroke="currentColor" stroke-width="1.8" fill="none">
+                <line x1="190" y1="28" x2="110" y2="78"/><line x1="190" y1="28" x2="270" y2="78"/>
+                <line x1="110" y1="78" x2="70" y2="136"/>
+                <line x1="70" y1="136" x2="40" y2="196"/><line x1="70" y1="136" x2="100" y2="196"/>
+                <line x1="270" y1="78" x2="230" y2="136"/><line x1="270" y1="78" x2="310" y2="136"/>
+                <line x1="310" y1="136" x2="280" y2="196"/>
+              </g>
+              <g font-family="Noto Sans TC, sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+                <circle cx="190" cy="28" r="16" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><text x="190" y="33" fill="currentColor">A</text>
+                <circle cx="110" cy="78" r="16" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><text x="110" y="83" fill="currentColor">B</text>
+                <circle cx="270" cy="78" r="16" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><text x="270" y="83" fill="currentColor">C</text>
+                <circle cx="70" cy="136" r="16" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><text x="70" y="141" fill="currentColor">D</text>
+                <circle cx="230" cy="136" r="16" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><text x="230" y="141" fill="currentColor">E</text>
+                <circle cx="310" cy="136" r="16" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><text x="310" y="141" fill="currentColor">F</text>
+                <circle cx="40" cy="196" r="16" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><text x="40" y="201" fill="currentColor">G</text>
+                <circle cx="100" cy="196" r="16" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><text x="100" y="201" fill="currentColor">H</text>
+                <circle cx="280" cy="196" r="16" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><text x="280" y="201" fill="currentColor">I</text>
+              </g>
+            </svg>
+          </div>`;
+      }
+      if (q.customGraphic === "tn115_q21") {
+        return `
+          <div class="q-visual-box" style="text-align:center;">
+            <svg viewBox="0 0 280 190" style="max-width:270px; width:100%; height:auto;">
+              <g stroke="currentColor" stroke-width="2" fill="none">
+                <line x1="60" y1="40" x2="220" y2="40"/>
+                <line x1="60" y1="40" x2="60" y2="150"/>
+                <line x1="60" y1="150" x2="220" y2="40"/>
+                <line x1="60" y1="150" x2="220" y2="150"/>
+                <line x1="220" y1="40" x2="220" y2="150"/>
+              </g>
+              <g font-family="Noto Sans TC, sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+                <text x="140" y="30" fill="#2563eb">5</text>
+                <text x="42" y="100" fill="#2563eb">2</text>
+                <text x="130" y="92" fill="#2563eb">1</text>
+                <text x="140" y="170" fill="#2563eb">4</text>
+                <text x="238" y="100" fill="#2563eb">3</text>
+                <circle cx="60" cy="40" r="16" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><text x="60" y="45" fill="currentColor">A</text>
+                <circle cx="220" cy="40" r="16" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><text x="220" y="45" fill="currentColor">C</text>
+                <circle cx="60" cy="150" r="16" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><text x="60" y="155" fill="currentColor">B</text>
+                <circle cx="220" cy="150" r="16" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><text x="220" y="155" fill="currentColor">D</text>
+              </g>
+            </svg>
+          </div>`;
+      }
+      if (q.customGraphic === "tn115_q23") {
+        return `
+          <div class="q-visual-box" style="text-align:center;">
+            <svg viewBox="0 0 420 220" style="max-width:410px; width:100%; height:auto;">
+              <g stroke="currentColor" stroke-width="1.7" fill="none">
+                <line x1="210" y1="26" x2="100" y2="76"/><line x1="210" y1="26" x2="230" y2="76"/><line x1="210" y1="26" x2="350" y2="76"/>
+                <line x1="100" y1="76" x2="60" y2="132"/><line x1="100" y1="76" x2="140" y2="132"/>
+                <line x1="60" y1="132" x2="60" y2="188"/><line x1="140" y1="132" x2="140" y2="188"/>
+                <line x1="230" y1="76" x2="230" y2="132"/>
+                <line x1="230" y1="132" x2="200" y2="188"/><line x1="230" y1="132" x2="260" y2="188"/>
+                <line x1="350" y1="76" x2="350" y2="132"/>
+              </g>
+              <g font-family="Noto Sans TC, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">
+                <circle cx="210" cy="26" r="15" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><text x="210" y="31" fill="currentColor">A</text>
+                <circle cx="100" cy="76" r="15" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><text x="100" y="81" fill="currentColor">B</text>
+                <circle cx="230" cy="76" r="15" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><text x="230" y="81" fill="currentColor">C</text>
+                <circle cx="350" cy="76" r="15" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><text x="350" y="81" fill="currentColor">D</text>
+                <circle cx="60" cy="132" r="15" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><text x="60" y="137" fill="currentColor">E</text>
+                <circle cx="140" cy="132" r="15" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><text x="140" y="137" fill="currentColor">F</text>
+                <circle cx="230" cy="132" r="15" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><text x="230" y="137" fill="currentColor">G</text>
+                <circle cx="350" cy="132" r="15" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><text x="350" y="137" fill="currentColor">H</text>
+                <circle cx="60" cy="188" r="15" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><text x="60" y="193" fill="currentColor">I</text>
+                <circle cx="140" cy="188" r="15" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><text x="140" y="193" fill="currentColor">J</text>
+                <circle cx="200" cy="188" r="15" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><text x="200" y="193" fill="currentColor">K</text>
+                <circle cx="260" cy="188" r="15" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><text x="260" y="193" fill="currentColor">L</text>
+              </g>
+            </svg>
+          </div>`;
+      }
+      if (q.customGraphic === "tn115_q40") {
+        return `
+          <div class="q-visual-box" style="text-align:center;">
+            <svg viewBox="0 0 540 160" style="max-width:520px; width:100%; height:auto;">
+              <g stroke="currentColor" stroke-width="1.8" fill="none">
+                <line x1="95" y1="30" x2="170" y2="80"/>
+                <line x1="95" y1="80" x2="170" y2="80"/>
+                <line x1="95" y1="130" x2="170" y2="80"/>
+                <line x1="255" y1="80" x2="310" y2="80"/>
+                <line x1="395" y1="80" x2="435" y2="80"/>
+              </g>
+              <g font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+                <rect x="20" y="15" width="75" height="30" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.6"/><text x="57" y="35" fill="currentColor">PC-A</text>
+                <rect x="20" y="65" width="75" height="30" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.6"/><text x="57" y="85" fill="currentColor">PC-B</text>
+                <rect x="20" y="115" width="75" height="30" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.6"/><text x="57" y="135" fill="currentColor">Printer</text>
+                <rect x="170" y="62" width="85" height="36" rx="6" fill="var(--primary-soft)" stroke="#2563eb" stroke-width="1.8"/><text x="212" y="85" fill="#2563eb">Switch</text>
+                <rect x="310" y="62" width="85" height="36" rx="6" fill="var(--warning-soft)" stroke="#d97706" stroke-width="1.8"/><text x="352" y="85" fill="#d97706">Router</text>
+                <ellipse cx="480" cy="80" rx="45" ry="26" fill="var(--surface)" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 3"/><text x="480" y="85" fill="currentColor">Internet</text>
+              </g>
+            </svg>
+          </div>`;
+      }
+      if (q.customGraphic === "tn115_q42") {
+        return `
+          <div class="q-visual-box" style="text-align:center;">
+            <svg viewBox="0 0 320 265" style="max-width:300px; width:100%; height:auto;">
+              <defs><marker id="farr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker></defs>
+              <g stroke="currentColor" stroke-width="1.7" fill="none">
+                <line x1="130" y1="42" x2="130" y2="66" marker-end="url(#farr)"/>
+                <line x1="185" y1="96" x2="235" y2="96" marker-end="url(#farr)"/>
+                <line x1="130" y1="126" x2="130" y2="152" marker-end="url(#farr)"/>
+                <line x1="130" y1="186" x2="130" y2="210" marker-end="url(#farr)"/>
+                <polyline points="80,228 32,228 32,96 72,96" marker-end="url(#farr)"/>
+              </g>
+              <g font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">
+                <rect x="85" y="12" width="90" height="30" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><text x="130" y="32">i = 1</text>
+                <polygon points="130,68 185,96 130,124 75,96" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><text x="130" y="101">i &lt; n ?</text>
+                <text x="208" y="88" font-size="12">否</text>
+                <rect x="238" y="80" width="64" height="32" rx="16" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><text x="270" y="101">結束</text>
+                <text x="142" y="143" font-size="12">是</text>
+                <rect x="80" y="154" width="100" height="32" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><text x="130" y="175">輸出 i</text>
+                <rect x="80" y="212" width="100" height="32" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><text x="130" y="233">i = i * 2</text>
+              </g>
+            </svg>
+          </div>`;
+      }
       return "";
     }
 
@@ -1264,7 +1418,7 @@
         if (mode === "all") {
           pool = [...base];
           label = `${yearLabel}全卷模擬（${pool.length} 題）`;
-          durationSec = pool.length === 40 ? 60 * 60 : (pool.length > 80 ? pool.length * 75 : 100 * 60);
+          durationSec = pool.length === 40 ? 60 * 60 : (pool.length === 50 ? 75 * 60 : (pool.length > 80 ? pool.length * 75 : 100 * 60));
         } else if (mode === "edu") {
           pool = base.filter(q => q.section === "edu");
           label = `${yearLabel}教育專業（${pool.length} 題）`;
@@ -1662,6 +1816,7 @@
         if (!book[q.uid]) return false;
         if (state.wbFilter === "city_tp" && q.city !== "tp") return false;
         if (state.wbFilter === "city_ntpc" && q.city !== "ntpc") return false;
+        if (state.wbFilter === "city_other115" && q.city !== "other115") return false;
         if (state.wbFilter === "edu" && q.section !== "edu") return false;
         if (state.wbFilter === "cs" && q.section !== "cs") return false;
         if (kw) {
