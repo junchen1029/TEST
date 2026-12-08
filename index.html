@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>全台國中＆高中教師聯甄｜資訊科技 歷屆測驗詳解系統（977 題完整收錄）</title>
+  <title>全台國中＆高中教師聯甄｜資訊科技 歷屆測驗詳解系統（1,014 題完整收錄）</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -521,9 +521,9 @@
     <section id="view-home">
       <div class="hero">
         <h1>全台國中＆公立高中教師聯合甄選｜資訊科技科（111–115 學年度）</h1>
-        <p>完整收錄臺北市（111–115 共 360 題）、新北市（國中 111–115 ＋ 公立高中 113 共 240 題）、桃園市（114–115 共 100 題）、中區聯盟（114–115 共 100 題）、高雄市（115 共 50 題）、臺南市（115 共 50 題）與教育部全國公立高中聯招（114–115 選擇題 77 題，含多選題），合計 977 題不重複試題與逐題重點詳解。</p>
+        <p>完整收錄臺北市（111–115 共 360 題）、新北市（國中 111–115 ＋ 公立高中 113 共 240 題）、桃園市（114–115 共 100 題）、中區聯盟（114–115 共 100 題）、高雄市（115 共 50 題）、臺南市（115 共 50 題）與教育部全國公立高中聯招（113–115 選擇題 114 題，含複選題），合計 1,014 題不重複試題與逐題重點詳解。</p>
         <div class="hero-stats">
-          <div class="hero-pill">📚 題庫總量：977 題（北市 360 ＋ 新北 240 ＋ 其他縣市＆全國高中 377）</div>
+          <div class="hero-pill">📚 題庫總量：1,014 題（北市 360 ＋ 新北 240 ＋ 其他縣市＆全國高中 414）</div>
           <div class="hero-pill">🏛️ 臺北市：教育 30 分 ＋ 資訊 70 分（80 題/卷）</div>
           <div class="hero-pill">🗺️ 新北／桃／中區／高／南／全國高中：資訊科技專業（含單選＆多選）</div>
         </div>
@@ -539,8 +539,8 @@
           <div class="year-tabs" id="city-tabs">
             <button class="year-tab active" data-city="tp" onclick="selectCity('tp')">🏛️ 臺北市（360 題）</button>
             <button class="year-tab" data-city="ntpc" onclick="selectCity('ntpc')">🏙️ 新北市（240 題）</button>
-            <button class="year-tab" data-city="other115" onclick="selectCity('other115')">🗺️ 其他縣市＆全國高中（377 題）</button>
-            <button class="year-tab" data-city="both" onclick="selectCity('both')">🔥 全台全部（977 題）</button>
+            <button class="year-tab" data-city="other115" onclick="selectCity('other115')">🗺️ 其他縣市＆全國高中（414 題）</button>
+            <button class="year-tab" data-city="both" onclick="selectCity('both')">🔥 全台全部（1,014 題）</button>
           </div>
         </div>
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-top:10px; border-top:1px solid var(--border);">
@@ -752,6 +752,7 @@
   <script src="questions_tn_115.js"></script>
   <script src="questions_moe_hs_115.js"></script>
   <script src="questions_moe_hs_114.js"></script>
+  <script src="questions_moe_hs_113.js"></script>
   <script>
     function attachMeta(arr, city, year, track, tagLabel) {
       return (arr || []).map(q => ({
@@ -787,7 +788,8 @@
       ...attachMeta(window.KH_115_QUESTIONS, "other115", 115, "kh115", "高雄 115"),
       ...attachMeta(window.TN_115_QUESTIONS, "other115", 115, "tn115", "臺南 115"),
       ...attachMeta(window.MOE_HS_115_QUESTIONS, "other115", 115, "moe115", "全國高中 115"),
-      ...attachMeta(window.MOE_HS_114_QUESTIONS, "other115", 114, "moe114", "全國高中 114")
+      ...attachMeta(window.MOE_HS_114_QUESTIONS, "other115", 114, "moe114", "全國高中 114"),
+      ...attachMeta(window.MOE_HS_113_QUESTIONS, "other115", 113, "moe113", "全國高中 113")
     ];
 
     const STORAGE_WRONG = "tp_it_wrong_book_v2";
@@ -856,12 +858,13 @@
         { key: "tn115", label: "臺南蓮潭 115（50 題）" },
         { key: "moe115", label: "全國高中聯招 115（36 題）" },
         { key: "moe114", label: "全國高中聯招 114（41 題）" },
-        { key: "other115_all", label: "其他縣市＆高中合集（377 題）" }
+        { key: "moe113", label: "全國高中聯招 113（37 題）" },
+        { key: "other115_all", label: "其他縣市＆高中合集（414 題）" }
       ],
       both: [
-        { key: "both_all", label: "全台歷屆全集（977 題）" },
+        { key: "both_all", label: "全台歷屆全集（1,014 題）" },
         { key: "all_115", label: "全台 115 學年度合集（356 題）" },
-        { key: "both_cs", label: "全台純資訊科技（817 題）" }
+        { key: "both_cs", label: "全台純資訊科技（854 題）" }
       ]
     };
 
@@ -891,7 +894,7 @@
       if (yearKey === "tp_all") return ALL_QUESTIONS.filter(q => q.city === "tp");
       if (yearKey.startsWith("ntpc") && yearKey !== "ntpc_all") return ALL_QUESTIONS.filter(q => q.track === yearKey);
       if (yearKey === "ntpc_all") return ALL_QUESTIONS.filter(q => q.city === "ntpc");
-      if (["ty115", "ty114", "central115", "central114", "kh115", "tn115", "moe115", "moe114"].includes(yearKey)) return ALL_QUESTIONS.filter(q => q.track === yearKey);
+      if (["ty115", "ty114", "central115", "central114", "kh115", "tn115", "moe115", "moe114", "moe113"].includes(yearKey)) return ALL_QUESTIONS.filter(q => q.track === yearKey);
       if (yearKey === "other115_all") return ALL_QUESTIONS.filter(q => q.city === "other115");
       if (yearKey === "all_115") return ALL_QUESTIONS.filter(q => q.year === 115);
       if (yearKey === "both_cs") return ALL_QUESTIONS.filter(q => q.section === "cs");
@@ -921,6 +924,7 @@
         "tn115": "臺南市蓮潭國中小 115 學年度（資訊科技）",
         "moe115": "教育部全國公立高中聯招 115 學年度（選擇題 36 題）",
         "moe114": "教育部全國公立高中聯招 114 學年度（選擇題 41 題）",
+        "moe113": "教育部全國公立高中聯招 113 學年度（選擇題 37 題）",
         "other115_all": "其他縣市＆全國高中合集",
         "all_115": "全台 115 學年度（含全國高中聯招）",
         "both_all": "全台 111–115 歷屆全集",
@@ -1469,6 +1473,20 @@
               <tr><td>LOAD</td><td>1</td><td>R_D</td><td colspan="2">M_S</td><td>R_D ← M_S</td></tr>
               <tr><td>STORE</td><td>2</td><td colspan="2">M_D</td><td>R_S</td><td>M_D ← R_S</td></tr>
               <tr><td>ADDI</td><td>3</td><td>R_D</td><td>R_S1</td><td>R_S2</td><td>R_D ← R_S1 + R_S2</td></tr>
+            </table>
+          </div>`;
+      }
+      if (q.customGraphic === "moe113_q21") {
+        return `
+          <div class="q-visual-box">
+            <table class="q-table center" style="font-size:12.5px;">
+              <tr><th>列\\欄</th><th>A (姓名)</th><th>B (國文)</th><th>C (英文)</th><th>D (數學)</th><th>E (計概)</th><th>F (商概)</th><th>G (經濟)</th><th>H (會計)</th><th>I (平均)</th><th>J (排名)</th></tr>
+              <tr><td>2</td><td>小英</td><td>58</td><td>46</td><td>39</td><td>71</td><td>65</td><td>88</td><td>90</td><td><strong>65.29</strong></td><td>?</td></tr>
+              <tr><td>3</td><td>小馬</td><td>72</td><td>91</td><td>43</td><td>55</td><td>80</td><td>54</td><td>67</td><td><strong>66.00</strong></td><td></td></tr>
+              <tr><td>4</td><td>小華</td><td>44</td><td>88</td><td>77</td><td>55</td><td>66</td><td>92</td><td>41</td><td><strong>66.14</strong></td><td></td></tr>
+              <tr><td>5</td><td>小鐘</td><td>68</td><td>34</td><td>55</td><td>74</td><td>86</td><td>74</td><td>65</td><td><strong>65.14</strong></td><td></td></tr>
+              <tr><td>6</td><td>小德</td><td>90</td><td>66</td><td>81</td><td>89</td><td>75</td><td>64</td><td>58</td><td><strong>74.71</strong></td><td></td></tr>
+              <tr><td>7</td><td>小魚</td><td>83</td><td>88</td><td>78</td><td>72</td><td>92</td><td>90</td><td>76</td><td><strong>82.71</strong></td><td></td></tr>
             </table>
           </div>`;
       }
